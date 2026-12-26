@@ -4,7 +4,6 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
-import android.graphics.Paint
 import android.graphics.RectF
 import android.text.Layout
 import android.text.StaticLayout
@@ -51,7 +50,7 @@ object PptxParser {
         return entries.map { (num, path) ->
             val rels = readRels(zip, "ppt/slides/_rels/slide$num.xml.rels")
             val xml = zip.getInputStream(zip.getEntry(path)).use { it.readBytes() }
-            parseSlide(xml, rels, slideWidth, slideHeight)
+            parseSlide(zip, xml, rels, slideWidth, slideHeight)
         }
     }
 
@@ -110,6 +109,7 @@ object PptxParser {
     }
 
     private fun parseSlide(
+        zip: ZipFile,
         xml: ByteArray,
         rels: Map<String, Pair<String, String>>,
         slideWidth: Double,
@@ -272,7 +272,8 @@ object PptxParser {
         }
 
         for (line in data.texts) {
-            val paint = TextPaint(Paint.ANTIALIAS_FLAG).apply {
+            val paint = TextPaint().apply {
+                isAntiAlias = true
                 color = line.color
                 textSize = (line.sizePt * w * 12700.0 / data.slideWidth).toFloat().coerceIn(12f, 180f)
                 isFakeBoldText = line.bold
