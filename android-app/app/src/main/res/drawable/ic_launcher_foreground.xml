@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Play triangle inside a rounded slide card -->
+    <path
+        android:fillColor="#FFE08A"
+        android:pathData="M24,30 L84,30 Q88,30 88,34 L88,74 Q88,78 84,78 L24,78 Q20,78 20,74 L20,34 Q20,30 24,30 Z" />
+    <path
+        android:fillColor="#0F1F4D"
+        android:pathData="M45,42 L68,54 L45,66 Z" />
+</vector>

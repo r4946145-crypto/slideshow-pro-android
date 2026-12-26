@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SlideShow Pro</string>
+    <string name="presenter_hint">Телефон/планшет — докладчик • ТВ — только текущий слайд</string>
+    <string name="tv_disconnected">Внешний экран не подключён</string>
+    <string name="tv_connected">ТВ: только слайд %1$d / %2$d</string>
+    <string name="current_label">Сейчас: %1$d / %2$d</string>
+    <string name="next_label">Далее: %1$s</string>
+    <string name="notes_empty">Заметок для этого слайда нет</string>
+</resources>
