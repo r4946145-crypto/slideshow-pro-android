@@ -6,6 +6,7 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import android.net.Uri
 import android.os.Build
+import android.os.Bundle
 import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
@@ -35,11 +36,12 @@ class SlidePresentation(
     private var blank: Int? = null
     private var frozen: Bitmap? = null
     private var videoUri: Uri? = null
+    private var playingUri: Uri? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window?.let { w ->
-            w.setType(WindowManager.LayoutParams.TYPE_PRESENTATION)
+            // Presentation sets TYPE_PRESENTATION itself.
             w.addFlags(
                 WindowManager.LayoutParams.FLAG_FULLSCREEN or
                     WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON or
@@ -124,12 +126,14 @@ class SlidePresentation(
             if (videoUri != null) {
                 videoView.visibility = View.VISIBLE
                 slideView.visibility = View.GONE
-                if (videoView.uri != videoUri || !videoView.isPlaying) {
+                if (playingUri != videoUri || !videoView.isPlaying) {
+                    playingUri = videoUri
                     videoView.setVideoURI(videoUri)
                     videoView.start()
                 }
                 return
             }
+            playingUri = null
             videoView.visibility = View.GONE
             videoView.stopPlayback()
             slideView.visibility = View.VISIBLE
