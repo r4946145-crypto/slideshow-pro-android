@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://r4946145-crypto.github.io/slideshow-pro-android/sitemap.xml
