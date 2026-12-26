@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SlideShow Pro — программа для показа презентаций на уроке</title>
+<meta name="description" content="SlideShow Pro: на ТВ — только текущий слайд на весь экран, на телефоне или ноутбуке — режим докладчика с заметками. Скачать для Windows и Android.">
+<style>
+:root{
+  --bg:#0b1226; --bg2:#111c3a; --panel:#162347; --panel2:#1c2c57;
+  --line:rgba(255,255,255,.12); --text:#eef3ff; --muted:#a6b6d9;
+  --accent:#ffd166; --accent2:#4cc9f0; --ok:#5eead4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:rgba(11,18,38,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:.2px;text-decoration:none}
+.brand .mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(140deg,var(--accent),#ff9f1c);color:#111c3a;display:grid;place-items:center;font-weight:900;font-size:17px;box-shadow:0 6px 20px rgba(255,209,102,.25)}
+.navlinks{display:flex;gap:22px;font-size:14px;color:var(--muted)}
+.navlinks a{text-decoration:none;transition:color .2s}
+.navlinks a:hover{color:var(--accent)}
+.hero{padding:72px 0 52px;background:radial-gradient(900px 460px at 72% 0%,rgba(76,201,240,.14),transparent 65%),radial-gradient(700px 400px at 15% 100%,rgba(255,209,102,.10),transparent 65%)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);color:var(--accent);font-size:13px;font-weight:600;margin-bottom:20px}
+h1{font-size:clamp(34px,5.2vw,58px);line-height:1.12;margin:0 0 18px;letter-spacing:-1px}
+h1 span{color:var(--accent)}
+.lead{font-size:18px;color:var(--muted);max-width:720px;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:13px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;transition:transform .15s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:linear-gradient(135deg,var(--accent),#ffb347);color:#101a35;box-shadow:0 10px 28px rgba(255,209,102,.22)}
+.btn.secondary{background:rgba(76,201,240,.14);border-color:rgba(76,201,240,.45);color:#d7f6ff}
+.btn.ghost{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--text)}
+.badges{display:flex;flex-wrap:wrap;gap:10px}
+.badge{padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:13px;color:var(--muted)}
+.badge b{color:var(--text)}
+section{padding:62px 0}
+h2{font-size:clamp(26px,3.6vw,38px);margin:0 0 10px;letter-spacing:-.6px}
+.sub{color:var(--muted);max-width:680px;margin:0 0 32px}
+.grid{display:grid;gap:18px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:24px}
+.card h3{margin:0 0 8px;font-size:19px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--accent2);margin-bottom:10px}
+.screen-visual{height:120px;border-radius:12px;background:linear-gradient(135deg,#1e3a8a,#0f2557);border:1px solid rgba(255,255,255,.14);margin:14px 0 4px;display:grid;place-items:center;position:relative;overflow:hidden}
+.screen-visual::after{content:"";position:absolute;inset:12px;border-radius:6px;background:linear-gradient(135deg,rgba(255,209,102,.22),rgba(76,201,240,.16));border:1px dashed rgba(255,255,255,.3)}
+.screen-visual span{position:relative;z-index:1;font-size:14px;font-weight:700;color:#fff;background:rgba(11,18,38,.75);padding:6px 12px;border-radius:8px}
+.feat{padding:20px}
+.feat .ico{width:40px;height:40px;border-radius:11px;background:rgba(255,209,102,.13);color:var(--accent);display:grid;place-items:center;font-size:20px;margin-bottom:12px}
+.download{background:radial-gradient(700px 360px at 50% 0%,rgba(76,201,240,.10),transparent 70%)}
+.dlcard{display:flex;flex-direction:column;gap:12px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:28px;position:relative;overflow:hidden}
+.dlcard.featured{border-color:rgba(255,209,102,.45);box-shadow:0 16px 50px rgba(0,0,0,.25)}
+.dlcard .os{font-size:13px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.7px}
+.dlcard h3{font-size:26px;margin:0}
+.dlcard ul{margin:4px 0 8px;padding-left:20px;color:var(--muted);font-size:14px}
+.dlcard li+li{margin-top:6px}
+.dlcard .meta{font-size:13px;color:var(--muted);margin-top:auto}
+.dlcard .btn{width:100%}
+.steps{counter-reset:step;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.steps li{counter-increment:step;display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.steps li::before{content:counter(step);flex:0 0 30px;height:30px;border-radius:50%;background:var(--accent);color:#101a35;font-weight:800;display:grid;place-items:center;font-size:14px}
+.steps b{display:block;margin-bottom:2px}
+.steps span{color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+footer a{color:var(--accent2);text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media(max-width:760px){.grid.two,.grid.three{grid-template-columns:1fr}.navlinks{display:none}.hero{padding:48px 0 36px}.cta .btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="mark">SP</span>SlideShow Pro</a>
+    <nav class="navlinks">
+      <a href="#about">О программе</a>
+      <a href="#features">Возможности</a>
+      <a href="#download">Скачать</a>
+      <a href="#how">Как пользоваться</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="pill">✨ Два экрана · 104 слайда «Города России» · работает офлайн</div>
+      <h1>Показывайте презентации <span>без лишнего на экране</span></h1>
+      <p class="lead">SlideShow Pro разделяет экран на две роли: на телевизоре или проекторе — только один текущий слайд на полный экран, без рамок и кнопок. На телефоне или ноутбуке — удобный режим докладчика со следующим слайдом, заметками, таймером и управлением.</p>
+      <div class="cta">
+        <a class="btn primary" href="#download">⬇ Скачать версию</a>
+        <a class="btn ghost" href="#features">Что умеет программа</a>
+      </div>
+      <div class="badges">
+        <span class="badge"><b>Windows</b> · полная настольная версия</span>
+        <span class="badge"><b>Android</b> · нативное приложение</span>
+        <span class="badge"><b>Бесплатно</b> · без регистрации и интернета</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <span class="tag">Главная идея</span>
+      <h2>Один экран для класса, другой — для вас</h2>
+      <p class="sub">Во время урока зрители видят только материал. Вы в это время спокойно читаете заметки, готовите следующий слайд, включаете музыку или разминку и ставите звёздочки — ничего из этого никогда не попадает на ТВ.</p>
+      <div class="grid two">
+        <div class="card">
+          <span class="tag">Телевизор / проектор</span>
+          <h3>Чистый слайд на весь экран</h3>
+          <p>Только текущий слайд, растянутый на 100% экрана. Никаких превью, кнопок, панелей и рамок. Поддерживаются чёрный и белый экран, заморозка картинки и видео-разминки.</p>
+          <div class="screen-visual"><span>Только текущий слайд</span></div>
+        </div>
+        <div class="card">
+          <span class="tag">Телефон / ноутбук</span>
+          <h3>Режим докладчика</h3>
+          <p>Текущий и следующий слайд рядом, полный текст заметок, счётчик слайдов, таймер урока, звёздочки по именам, музыка и все кнопки управления под рукой.</p>
+          <div class="screen-visual"><span>Текущий · Следующий · Заметки</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <span class="tag">Возможности</span>
+      <h2>Всё, что нужно для показа на уроке</h2>
+      <p class="sub">Программа изначально создавалась под живой урок: быстро листать, не отвлекаться на интерфейс и иметь под рукой все материалы.</p>
+      <div class="grid three">
+        <div class="card feat"><div class="ico">📝</div><h3>Заметки докладчика</h3><p>Полный текст заметок к каждому из 104 слайдов виден только вам и никогда не выводится на ТВ.</p></div>
+        <div class="card feat"><div class="ico">🎬</div><h3>Разминки и видео</h3><p>В компьютерной версии — 13 видеоразминок в двух категориях; на Android видео запускается на внешний экран одной кнопкой.</p></div>
+        <div class="card feat"><div class="ico">🎵</div><h3>Фоновая музыка</h3><p>Подборки mp3 для урока, автоматическая смена треков, пауза во время разминки и продолжение после неё.</p></div>
+        <div class="card feat"><div class="ico">⭐</div><h3>Звёздочки по именам</h3><p>Начисляйте звёздочки участникам («⭐ +1 кому?») — счётчики сохраняются между запусками.</p></div>
+        <div class="card feat"><div class="ico">⏱</div><h3>Таймер и управление</h3><p>Таймер урока, переход к любому номеру слайда, клавиши ←/→/Пробел, свайпы и управление с ТВ-пульта.</p></div>
+        <div class="card feat"><div class="ico">📂</div><h3>Свои презентации</h3><p>Открывайте любой файл .pptx — программа покажет слайды и прочитает заметки докладчика.</p></div>
+        <div class="card feat"><div class="ico">⬛</div><h3>Чёрный, белый, заморозка</h3><p>Мгновенно скрыть экран, перейти в белый фон или заморозить текущую картинку на ТВ, пока вы листаете дальше.</p></div>
+        <div class="card feat"><div class="ico">🗂</div><h3>«Города России» внутри</h3><p>Готовая презентация из 104 слайдов с заметками уже встроена — можно начинать показ сразу после установки.</p></div>
+        <div class="card feat"><div class="ico">🔌</div><h3>Автопоиск второго экрана</h3><p>Подключили HDMI или Wi-Fi Display — окно для зрителей откроется автоматически; кнопка «Экраны» повторит поиск вручную.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" class="download">
+    <div class="wrap">
+      <span class="tag">Скачать</span>
+      <h2>Выберите свою версию</h2>
+      <p class="sub">Обе версии бесплатны и работают без интернета. Файлы хранятся в официальном релизе <b>v1.0</b> на GitHub.</p>
+      <div class="grid two">
+        <div class="dlcard featured">
+          <span class="os">💻 Компьютерная версия · Windows</span>
+          <h3>SlideShow Pro для Windows</h3>
+          <ul>
+            <li>Полная настольная программа: 31 настройка, дизайн-темы, лазерная указка, авто-переход слайдов</li>
+            <li>13 видеоразминок и 31 фоновая музыкальная композиция внутри архива</li>
+            <li>Презентация «Города России» (104 слайда) и заметки к ним</li>
+            <li>Запуск двойным кликом, без установщика и без Python</li>
+          </ul>
+          <a class="btn primary" href="https://github.com/r4946145-crypto/slideshow-pro-android/releases/download/v1.0/SlideShowPro-Windows.zip">⬇ Скачать компьютерную версию (.zip, 614 МБ)</a>
+          <div class="meta">Распакуйте архив и откройте «SlideShow Pro.vbs» в папке SlideShowPro.</div>
+        </div>
+        <div class="dlcard">
+          <span class="os">📱 Android-версия · телефон / планшет</span>
+          <h3>SlideShow Pro для Android</h3>
+          <ul>
+            <li>Нативная программа на Kotlin с Android Presentation API</li>
+            <li>Телефон — режим докладчика, ТВ — только один слайд на весь экран</li>
+            <li>Встроенные 104 слайда «Города России», заметки, таймер, звёздочки, музыка</li>
+            <li>Импорт своих .pptx прямо с телефона</li>
+          </ul>
+          <a class="btn secondary" href="https://github.com/r4946145-crypto/slideshow-pro-android/releases/download/v1.0/SlideShowPro-Android-v1.0.apk">⬇ Скачать для Android (.apk, 35 МБ)</a>
+          <div class="meta">Android 7.0 и новее. При установке разрешите «Установку из неизвестных источников».</div>
+        </div>
+      </div>
+      <p class="sub" style="margin-top:24px;margin-bottom:0">Все файлы также доступны на странице <a style="color:var(--accent2)" href="https://github.com/r4946145-crypto/slideshow-pro-android/releases/tag/v1.0">релиза v1.0 →</a></p>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <span class="tag">Быстрый старт</span>
+      <h2>Как начать показ</h2>
+      <p class="sub">Два сценария — за пару минут всё готово к уроку.</p>
+      <div class="grid two">
+        <div class="card">
+          <h3>💻 На компьютере</h3>
+          <ol class="steps" style="margin-top:16px">
+            <li><div><b>Скачайте и распакуйте ZIP</b><span>Откройте папку SlideShowPro, ярлык «SlideShow Pro» на рабочем столе или файл «SlideShow Pro.vbs».</span></div></li>
+            <li><div><b>Подключите ТВ / проектор</b><span>Второй экран определится автоматически; при необходимости включите режим «Повторить» или «Расширить» в Windows.</span></div></li>
+            <li><div><b>Нажмите «Показ (докладчик)»</b><span>На ноутбуке — панель с заметками, на ТВ — только слайд. Листайте стрелками или Пробелом.</span></div></li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>📱 На телефоне</h3>
+          <ol class="steps" style="margin-top:16px">
+            <li><div><b>Установите APK</b><span>Скачайте файл на телефон и разрешите установку из неизвестных источников.</span></div></li>
+            <li><div><b>Подключите телефон к ТВ</b><span>HDMI-адаптер (USB-C → HDMI) или беспроводной экран / Wi-Fi Display. Внешний экран откроется сам.</span></div></li>
+            <li><div><b>Листайте на телефоне</b><span>Кнопки, свайп или пульт: на ТВ всегда только текущий слайд, на телефоне — заметки и следующий слайд.</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <div>SlideShow Pro · бесплатная программа для показа презентаций на уроке</div>
+    <div><a href="https://github.com/r4946145-crypto/slideshow-pro-android/releases/tag/v1.0">Релиз v1.0</a> · <a href="https://github.com/r4946145-crypto/slideshow-pro-android">Исходный код на GitHub</a></div>
+  </div>
+</footer>
+</body>
+</html>
