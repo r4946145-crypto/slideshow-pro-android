@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
 <meta name="yandex-verification" content="10fbd972b1b6316d" />
-  <meta name="google-site-verification" content="5BhsoS4DGdRmDnhr8z7b3Mc-YQCfejlFkoWBtftrWDU" />
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SlideShow Pro — Показ слайдов на уроке: скачать для Windows и Android бесплатно</title>
-<meta name="description" content="SlideShow Pro (Показ слайдов): бесплатная программа для презентаций на уроке. На ТВ — только текущий слайд на весь экран, на телефоне или ноутбуке — режим докладчика, заметки, таймер, музыка, разминки. Скачать для Windows и Android. 104 слайда «Города России» внутри.">
+<meta name="description" content="SlideShow Pro (Показ слайдов): бесплатная программа для презентаций на уроке. На ТВ — только текущий слайд на весь экран, на телефоне или ноутбуке — режим докладчика, заметки, таймер, музыка, разминки. Скачать для Windows (.exe одним файлом) и Android (.apk). 104 слайда «Города России» внутри.">
 <meta name="keywords" content="показ слайдов, слайдшоу, программа для презентаций, режим докладчика, заметки докладчика, презентация на телевизор, слайды на ТВ, показ презентации на уроке, SlideShow Pro, скачать бесплатно, Windows, Android, APK, PPTX, Города России">
 <meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0b1226">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SlideShow Pro — Показ слайдов на уроке (Windows и Android)">
-<meta property="og:description" content="На ТВ — только слайд, на телефоне или ноутбуке — режим докладчика с заметками. 104 слайда «Города России», музыка и разминки. Бесплатная загрузка.">
+<meta property="og:description" content="На ТВ — только слайд, на телефоне или ноутбуке — режим докладчика с заметками. 104 слайда «Города России», музыка и разминки. Бесплатная загрузка одним файлом.">
 <meta property="og:url" content="https://r4946145-crypto.github.io/slideshow-pro-android/">
 <link rel="canonical" href="https://r4946145-crypto.github.io/slideshow-pro-android/">
 <script type="application/ld+json">
@@ -19,169 +19,431 @@
 </script>
 <style>
 :root{
-  --bg:#0b1226; --bg2:#111c3a; --panel:#162347; --panel2:#1c2c57;
-  --line:rgba(255,255,255,.12); --text:#eef3ff; --muted:#a6b6d9;
-  --accent:#ffd166; --accent2:#4cc9f0; --ok:#5eead4;
+  --bg:#080e1f; --bg2:#0e1834; --panel:#132045; --panel2:#1a2b58;
+  --line:rgba(255,255,255,.11); --text:#f1f5ff; --muted:#a8b8dc;
+  --accent:#ffd166; --accent2:#57d4f7; --ok:#5eead4; --danger:#ff7b93;
+  --shadow:0 22px 60px rgba(0,0,0,.38);
+  --glass:rgba(19,32,69,.7);
+}
+html[data-theme="light"]{
+  --bg:#f4f7ff; --bg2:#e8effc; --panel:#ffffff; --panel2:#f9fbff;
+  --line:rgba(20,40,90,.12); --text:#14203d; --muted:#5a6c93;
+  --accent:#e8a417; --accent2:#0d8fc7; --ok:#0d9d84; --danger:#e04e6b;
+  --shadow:0 20px 50px rgba(30,55,110,.12);
+  --glass:rgba(255,255,255,.82);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;transition:background .3s,color .3s}
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:10;background:rgba(11,18,38,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
-.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;letter-spacing:.2px;text-decoration:none}
-.brand .mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(140deg,var(--accent),#ff9f1c);color:#111c3a;display:grid;place-items:center;font-weight:900;font-size:17px;box-shadow:0 6px 20px rgba(255,209,102,.25)}
-.navlinks{display:flex;gap:22px;font-size:14px;color:var(--muted)}
-.navlinks a{text-decoration:none;transition:color .2s}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:50;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--ok));transition:width .1s linear}
+header{position:sticky;top:0;z-index:40;background:var(--glass);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;text-decoration:none;letter-spacing:.2px}
+.brand .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(140deg,var(--accent),#ff9f1c);color:#111c3a;display:grid;place-items:center;font-weight:900;font-size:16px;box-shadow:0 6px 18px rgba(255,209,102,.28)}
+.navlinks{display:flex;gap:20px;font-size:14px;color:var(--muted)}
+.navlinks a{text-decoration:none;transition:color .2s;white-space:nowrap}
 .navlinks a:hover{color:var(--accent)}
-.hero{padding:72px 0 52px;background:radial-gradient(900px 460px at 72% 0%,rgba(76,201,240,.14),transparent 65%),radial-gradient(700px 400px at 15% 100%,rgba(255,209,102,.10),transparent 65%)}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);color:var(--accent);font-size:13px;font-weight:600;margin-bottom:20px}
-h1{font-size:clamp(34px,5.2vw,58px);line-height:1.12;margin:0 0 18px;letter-spacing:-1px}
-h1 span{color:var(--accent)}
-.lead{font-size:18px;color:var(--muted);max-width:720px;margin:0 0 28px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:13px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;transition:transform .15s,box-shadow .2s,background .2s}
+.navtools{display:flex;gap:8px;align-items:center}
+.iconbtn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);display:grid;place-items:center;font-size:17px;transition:transform .15s,background .2s,border-color .2s}
+html[data-theme="light"] .iconbtn{background:rgba(20,40,90,.05)}
+.iconbtn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.menu-btn{display:none}
+.hero{position:relative;padding:70px 0 60px;overflow:hidden;background:radial-gradient(900px 480px at 76% 0%,rgba(87,212,247,.16),transparent 65%),radial-gradient(700px 420px at 12% 100%,rgba(255,209,102,.12),transparent 65%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,black,transparent 85%);pointer-events:none}
+.hero .wrap{position:relative}
+.herogrid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.05);color:var(--accent);font-size:13px;font-weight:700;margin-bottom:20px}
+h1{font-size:clamp(34px,4.8vw,56px);line-height:1.1;margin:0 0 18px;letter-spacing:-1.3px}
+h1 span{background:linear-gradient(120deg,var(--accent),#ff9f1c 55%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17px;color:var(--muted);max-width:620px;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 21px;border-radius:13px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;transition:transform .15s,box-shadow .2s,background .2s,border-color .2s}
 .btn:hover{transform:translateY(-2px)}
-.btn.primary{background:linear-gradient(135deg,var(--accent),#ffb347);color:#101a35;box-shadow:0 10px 28px rgba(255,209,102,.22)}
-.btn.secondary{background:rgba(76,201,240,.14);border-color:rgba(76,201,240,.45);color:#d7f6ff}
+.btn.primary{background:linear-gradient(135deg,var(--accent),#ffb347);color:#101a35;box-shadow:0 12px 30px rgba(255,209,102,.25)}
+.btn.secondary{background:rgba(87,212,247,.14);border-color:rgba(87,212,247,.45);color:var(--accent2)}
 .btn.ghost{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--text)}
-.badges{display:flex;flex-wrap:wrap;gap:10px}
-.badge{padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:13px;color:var(--muted)}
-.badge b{color:var(--text)}
-.detect{font-size:13px;color:var(--muted);margin-top:-14px;margin-bottom:30px}
+html[data-theme="light"] .btn.ghost{background:rgba(20,40,90,.04)}
+.btn.small{padding:9px 14px;font-size:13px;border-radius:10px}
+.detect{font-size:13px;color:var(--muted);margin:0 0 26px}
 .detect a{color:var(--accent2);text-decoration:none}
+.detect a:hover{text-decoration:underline}
 .detect b{color:var(--ok)}
-.dlcard.best{border-color:rgba(94,234,212,.55)}
-.best-tag{display:none;font-size:12px;font-weight:700;color:var(--ok);background:rgba(94,234,212,.12);border:1px solid rgba(94,234,212,.35);border-radius:8px;padding:4px 10px;align-self:flex-start}
-.dlcard.best .best-tag{display:inline-block}
-section{padding:62px 0}
-h2{font-size:clamp(26px,3.6vw,38px);margin:0 0 10px;letter-spacing:-.6px}
-.sub{color:var(--muted);max-width:680px;margin:0 0 32px}
+.badges{display:flex;flex-wrap:wrap;gap:9px}
+.badge{padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.badge b{color:var(--text)}
+.hero-art{border-radius:24px;border:1px solid var(--line);background:linear-gradient(160deg,var(--panel),var(--bg2));padding:16px;box-shadow:var(--shadow);position:relative}
+.hero-art::after{content:"";position:absolute;inset:-1px;border-radius:24px;background:linear-gradient(135deg,rgba(255,209,102,.22),transparent 45%,rgba(87,212,247,.18));z-index:-1;filter:blur(14px)}
+.art-bar{display:flex;gap:6px;align-items:center;padding:4px 6px 12px}
+.art-dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.2)}
+.art-dot:nth-child(1){background:var(--danger)}.art-dot:nth-child(2){background:var(--accent)}.art-dot:nth-child(3){background:var(--ok)}
+.art-title{font-size:12px;color:var(--muted);margin-left:8px}
+.art-tv{aspect-ratio:16/9;border-radius:14px;background:linear-gradient(135deg,#1c3b8f,#0f2358 65%,#164e7a);border:1px solid rgba(255,255,255,.18);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;position:relative;overflow:hidden}
+.art-tv::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,209,102,.22);filter:blur(45px);right:-40px;top:-70px}
+.art-tv .kicker{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#ffe6a3;position:relative}
+.art-tv h3{font-size:clamp(22px,3vw,32px);margin:6px 0;position:relative}
+.art-tv p{font-size:13px;color:#c9dcff;margin:0;position:relative}
+.art-tv .tagline{position:absolute;bottom:10px;left:12px;font-size:11px;background:rgba(8,14,31,.65);padding:4px 9px;border-radius:7px;color:#e6f0ff}
+.art-phone{margin-top:12px;display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px}
+.art-mini{border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:11px;padding:10px;font-size:11.5px;color:var(--muted)}
+.art-mini b{display:block;color:var(--text);font-size:12px;margin-bottom:3px}
+.art-mini.accent{border-color:rgba(94,234,212,.35)}
+section{padding:66px 0;position:relative}
+section.alt{background:linear-gradient(180deg,transparent,rgba(87,212,247,.04),transparent)}
+h2{font-size:clamp(26px,3.4vw,38px);margin:0 0 10px;letter-spacing:-.7px;line-height:1.18}
+.sub{color:var(--muted);max-width:720px;margin:0 0 30px;font-size:15.5px}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;color:var(--accent2);margin-bottom:10px}
 .grid{display:grid;gap:18px}
 .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:24px}
+.card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 26px rgba(0,0,0,.1);transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);border-color:rgba(87,212,247,.35);box-shadow:var(--shadow)}
 .card h3{margin:0 0 8px;font-size:19px}
-.card p{margin:0;color:var(--muted);font-size:15px}
-.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--accent2);margin-bottom:10px}
-.screen-visual{height:120px;border-radius:12px;background:linear-gradient(135deg,#1e3a8a,#0f2557);border:1px solid rgba(255,255,255,.14);margin:14px 0 4px;display:grid;place-items:center;position:relative;overflow:hidden}
-.screen-visual::after{content:"";position:absolute;inset:12px;border-radius:6px;background:linear-gradient(135deg,rgba(255,209,102,.22),rgba(76,201,240,.16));border:1px dashed rgba(255,255,255,.3)}
-.screen-visual span{position:relative;z-index:1;font-size:14px;font-weight:700;color:#fff;background:rgba(11,18,38,.75);padding:6px 12px;border-radius:8px}
-.feat{padding:20px}
-.feat .ico{width:40px;height:40px;border-radius:11px;background:rgba(255,209,102,.13);color:var(--accent);display:grid;place-items:center;font-size:20px;margin-bottom:12px}
-.download{background:radial-gradient(700px 360px at 50% 0%,rgba(76,201,240,.10),transparent 70%)}
-.dlcard{display:flex;flex-direction:column;gap:12px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:28px;position:relative;overflow:hidden}
-.dlcard.featured{border-color:rgba(255,209,102,.45);box-shadow:0 16px 50px rgba(0,0,0,.25)}
-.dlcard .os{font-size:13px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.7px}
-.dlcard h3{font-size:26px;margin:0}
-.dlcard ul{margin:4px 0 8px;padding-left:20px;color:var(--muted);font-size:14px}
-.dlcard li+li{margin-top:6px}
-.dlcard .meta{font-size:13px;color:var(--muted);margin-top:auto}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s,transform .55s}
+.reveal.in{opacity:1;transform:none}
+/* Live demo */
+.demo{border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,var(--panel),var(--bg2));padding:20px;box-shadow:var(--shadow)}
+.demo-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.demo-label{display:flex;gap:8px;align-items:center;font-weight:700;font-size:14px}
+.live-dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(94,234,212,.15);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(94,234,212,0)}}
+.demo-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px}
+.screen{border-radius:16px;border:1px solid var(--line);overflow:hidden;background:var(--bg)}
+.screen-head{padding:10px 14px;font-size:12px;font-weight:700;color:var(--muted);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.03)}
+.tv-stage{aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:26px;background:linear-gradient(135deg,#1c3c92,#10255e 60%,#134d7a);position:relative;transition:background .3s;overflow:hidden}
+.tv-stage::before{content:"";position:absolute;width:220px;height:220px;background:rgba(255,209,102,.2);border-radius:50%;filter:blur(40px);right:-30px;top:-50px}
+.tv-stage .city{font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:#ffe19c;position:relative}
+.tv-stage h3{font-size:clamp(24px,3.3vw,40px);margin:8px 0;position:relative}
+.tv-stage p{color:#cfe0ff;font-size:14px;max-width:440px;margin:0;position:relative}
+.tv-stage.black{background:#000}
+.tv-stage.white{background:#fff;color:#111}
+.tv-stage.white .city{color:#8a6500}
+.tv-stage.white p{color:#444}
+.tv-stage .state-badge{position:absolute;bottom:12px;left:12px;background:rgba(0,0,0,.55);color:#fff;padding:4px 10px;border-radius:7px;font-size:11px}
+.presenter{display:flex;flex-direction:column;gap:12px;padding:14px}
+.p-row{display:flex;gap:10px;align-items:stretch}
+.p-box{flex:1;border:1px solid var(--line);border-radius:12px;padding:10px;background:rgba(255,255,255,.04);min-width:0}
+html[data-theme="light"] .p-box{background:rgba(20,40,90,.04)}
+.p-box .lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:700}
+.p-box .val{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.p-box.next .val{color:var(--accent2)}
+.p-notes{border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(255,255,255,.04);font-size:13px;color:var(--muted);min-height:92px}
+html[data-theme="light"] .p-notes{background:rgba(20,40,90,.04)}
+.p-notes b{display:block;color:var(--text);font-size:11px;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.p-stats{display:flex;gap:8px;flex-wrap:wrap}
+.chip-stat{font-size:12px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);color:var(--muted)}
+.chip-stat b{color:var(--text)}
+.demo-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.demo-controls .btn{padding:9px 14px;font-size:13px;border-radius:10px}
+.dots{display:flex;gap:6px;margin-left:auto}
+.dot{width:9px;height:9px;border-radius:50%;border:none;background:rgba(255,255,255,.22);padding:0;transition:transform .2s,background .2s}
+.dot.active{background:var(--accent);transform:scale(1.35)}
+html[data-theme="light"] .dot{background:rgba(20,40,90,.25)}
+/* Feature finder */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.search input{border:none;outline:none;background:transparent;color:var(--text);width:100%;font:inherit;font-size:14px}
+.search input::placeholder{color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:7px}
+.filter{padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:13px;font-weight:600;transition:all .2s}
+.filter.active,.filter:hover{border-color:var(--accent);color:var(--accent)}
+.feat{padding:20px;display:flex;flex-direction:column;gap:7px}
+.feat .ico{width:42px;height:42px;border-radius:12px;background:rgba(255,209,102,.14);color:var(--accent);display:grid;place-items:center;font-size:21px;margin-bottom:5px}
+.feat .cat{font-size:10.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--accent2);font-weight:800}
+.feat h3{font-size:16.5px;margin:0}
+.feat p{font-size:13.5px}
+.feat.hide{display:none}
+.empty{display:none;text-align:center;padding:34px;color:var(--muted);border:1px dashed var(--line);border-radius:16px}
+/* Comparison table */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:620px;text-align:left;font-size:14px}
+th,td{padding:14px 18px;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);background:rgba(255,255,255,.03)}
+tr:last-child td{border-bottom:none}
+td b{color:var(--text)}
+.yes{color:var(--ok);font-weight:800}
+.no{color:var(--muted);opacity:.5}
+/* Download */
+.dlcard{display:flex;flex-direction:column;gap:12px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:20px;padding:26px;position:relative;overflow:hidden}
+.dlcard.featured{border-color:rgba(255,209,102,.45)}
+.dlcard.best{border-color:rgba(94,234,212,.6);box-shadow:0 16px 50px rgba(94,234,212,.1)}
+.best-tag{display:none;font-size:11.5px;font-weight:800;color:var(--ok);background:rgba(94,234,212,.12);border:1px solid rgba(94,234,212,.35);border-radius:8px;padding:4px 10px;align-self:flex-start}
+.dlcard.best .best-tag{display:inline-block}
+.dlcard .os{font-size:12px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.8px}
+.dlcard h3{font-size:23px;margin:0}
+.dlcard ul{margin:2px 0 6px;padding-left:19px;color:var(--muted);font-size:13.5px}
+.dlcard li+li{margin-top:5px}
 .dlcard .btn{width:100%}
-.steps{counter-reset:step;list-style:none;padding:0;margin:0;display:grid;gap:14px}
-.steps li{counter-increment:step;display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.steps li::before{content:counter(step);flex:0 0 30px;height:30px;border-radius:50%;background:var(--accent);color:#101a35;font-weight:800;display:grid;place-items:center;font-size:14px}
-.steps b{display:block;margin-bottom:2px}
-.steps span{color:var(--muted);font-size:14px}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
-footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+.dlcard .meta{font-size:12.5px;color:var(--muted);margin-top:auto}
+.dlcard .meta a{color:var(--accent2);text-decoration:none}
+.dlcard .meta a:hover{text-decoration:underline}
+.dl-extras{display:flex;gap:8px;flex-wrap:wrap}
+.dl-extras .btn{flex:1}
+.hashbox{display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:11px;color:var(--muted)}
+html[data-theme="light"] .hashbox{background:rgba(20,40,90,.05)}
+.hashbox code{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:Consolas,monospace}
+.copybtn{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);border-radius:7px;padding:4px 8px;font-size:11px;white-space:nowrap}
+html[data-theme="light"] .copybtn{background:rgba(20,40,90,.06)}
+.qrrow{display:flex;gap:14px;align-items:center;margin-top:18px;padding:14px 18px;border:1px dashed var(--line);border-radius:14px;flex-wrap:wrap}
+.qrrow img{width:86px;height:86px;border-radius:8px;background:#fff;padding:4px}
+.qrrow div{font-size:13px;color:var(--muted);flex:1;min-width:200px}
+.qrrow b{display:block;color:var(--text);font-size:15px;margin-bottom:3px}
+/* Steps checklist */
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tab{padding:10px 18px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-weight:700;font-size:14px}
+.tab.active{background:var(--accent);color:#101a35;border-color:var(--accent)}
+.checkwrap{display:grid;gap:12px}
+.check{display:flex;gap:13px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03);cursor:pointer;transition:border-color .2s,opacity .2s}
+html[data-theme="light"] .check{background:rgba(20,40,90,.03)}
+.check:hover{border-color:rgba(87,212,247,.4)}
+.check input{margin-top:4px;width:18px;height:18px;accent-color:var(--ok);flex:0 0 auto}
+.check.done{opacity:.68}
+.check b{display:block;margin-bottom:2px}
+.check.done b{text-decoration:line-through}
+.check span{color:var(--muted);font-size:13.5px}
+.progressline{height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:14px 0 18px}
+.progressline i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ok),var(--accent2));transition:width .3s}
+/* Presenter desk */
+.desk{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.timerbox{text-align:center;padding:28px 20px}
+.timer-display{font-size:clamp(42px,7vw,70px);font-weight:800;letter-spacing:1px;font-variant-numeric:tabular-nums;line-height:1.1;margin:8px 0 16px}
+.timer-controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.starbox{padding:22px}
+.star-list{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.star-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.03)}
+html[data-theme="light"] .star-item{background:rgba(20,40,90,.03)}
+.star-item .name{font-weight:700;display:flex;align-items:center;gap:8px}
+.star-item .score{font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.star-item .acts{display:flex;gap:5px}
+.star-item button{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);border-radius:8px;width:27px;height:27px;font-size:13px}
+html[data-theme="light"] .star-item button{background:rgba(20,40,90,.06)}
+.addrow{display:flex;gap:8px;margin-top:10px}
+.addrow input{flex:1;min-width:0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:13.5px;outline:none}
+.addrow input:focus{border-color:var(--accent2)}
+/* FAQ */
+.faq{display:grid;gap:10px;max-width:880px;margin:0 auto}
+details{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:0 18px}
+details summary{padding:16px 0;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-size:21px;color:var(--accent);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 16px;color:var(--muted);font-size:14px}
+/* Keys */
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.keycard{border:1px solid var(--line);border-radius:14px;padding:15px 17px;background:var(--panel)}
+.keycard kbd{display:inline-block;min-width:26px;text-align:center;padding:3px 8px;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.07);font-family:Consolas,monospace;font-size:12px;color:var(--accent);margin-right:6px}
+html[data-theme="light"] .keycard kbd{background:rgba(20,40,90,.07)}
+.keycard span{font-size:13.5px;color:var(--muted)}
+/* Footer */
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px;background:var(--bg2)}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
 footer a{color:var(--accent2);text-decoration:none}
 footer a:hover{text-decoration:underline}
-@media(max-width:760px){.grid.two,.grid.three{grid-template-columns:1fr}.navlinks{display:none}.hero{padding:48px 0 36px}.cta .btn{flex:1 1 100%}}
+#totop{position:fixed;right:20px;bottom:20px;z-index:30;width:44px;height:44px;border-radius:13px;border:1px solid var(--line);background:var(--panel);color:var(--accent);font-size:20px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+#totop.show{opacity:1;pointer-events:auto}
+#totop:hover{transform:translateY(-3px)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--panel2);border:1px solid var(--accent);color:var(--text);padding:10px 18px;border-radius:12px;font-size:13.5px;font-weight:600;z-index:60;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.herogrid,.demo-grid,.desk{grid-template-columns:1fr}.navlinks{display:none}.menu-btn{display:grid}.navlinks.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:10px 22px;background:var(--bg2);border-bottom:1px solid var(--line)}.navlinks.open a{padding:10px 0}.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.hero{padding:44px 0 40px}.grid.two,.grid.three{grid-template-columns:1fr}.cta .btn{flex:1 1 100%}section{padding:48px 0}}
 </style>
 </head>
 <body>
+<div id="progress"></div>
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top"><span class="mark">SP</span>SlideShow Pro</a>
-    <nav class="navlinks">
-      <a href="#about">О программе</a>
+    <nav class="navlinks" id="navlinks">
+      <a href="#demo">Демо</a>
       <a href="#features">Возможности</a>
+      <a href="#compare">Сравнение</a>
       <a href="#download">Скачать</a>
-      <a href="#how">Как пользоваться</a>
+      <a href="#start">Инструкция</a>
+      <a href="#desk">Кабинет</a>
+      <a href="#faq">Вопросы</a>
     </nav>
+    <div class="navtools">
+      <button class="iconbtn" id="themeBtn" title="Светлая / тёмная тема" aria-label="Переключить тему">🌙</button>
+      <button class="iconbtn" id="shareBtn" title="Поделиться ссылкой" aria-label="Поделиться">↗</button>
+      <button class="iconbtn menu-btn" id="menuBtn" title="Меню" aria-label="Меню">☰</button>
+    </div>
   </div>
 </header>
 
 <main id="top">
   <div class="hero">
-    <div class="wrap">
-      <div class="pill">✨ Показ слайдов на уроке · два экрана · 104 слайда «Города России» · офлайн</div>
-      <h1>SlideShow Pro — показывайте презентации <span>без лишнего на экране</span></h1>
-      <p class="lead">SlideShow Pro разделяет экран на две роли: на телевизоре или проекторе — только один текущий слайд на полный экран, без рамок и кнопок. На телефоне или ноутбуке — удобный режим докладчика со следующим слайдом, заметками, таймером и управлением.</p>
-      <div class="cta">
-        <a class="btn primary" id="autoDownload" href="#download">⬇ Скачать для вашего устройства</a>
-        <a class="btn ghost" href="#features">Что умеет программа</a>
+    <div class="wrap herogrid">
+      <div>
+        <div class="pill">✨ Показ слайдов на уроке · два экрана · 104 слайда «Города России» · офлайн</div>
+        <h1>SlideShow Pro — <span>показывайте презентации без лишнего на экране</span></h1>
+        <p class="lead">На телевизоре или проекторе — только один текущий слайд на полный экран, без рамок и кнопок. На телефоне или ноутбуке — режим докладчика со следующим слайдом, заметками, таймером и управлением.</p>
+        <div class="cta">
+          <a class="btn primary" id="autoDownload" href="#download">⬇ Скачать для вашего устройства</a>
+          <a class="btn ghost" href="#demo">▶ Посмотреть демо</a>
+        </div>
+        <p class="detect" id="detectNote">Определяем устройство… <a href="#download">или выбрать версию вручную</a></p>
+        <div class="badges">
+          <span class="badge"><b>Windows</b> · один файл .exe</span>
+          <span class="badge"><b>Android</b> · нативное приложение</span>
+          <span class="badge"><b>Бесплатно</b> · без регистрации и интернета</span>
+        </div>
       </div>
-      <div class="detect" id="detectNote">Определяем устройство… <a href="#download">или выбрать версию вручную</a></div>
-      <div class="badges">
-        <span class="badge"><b>Windows</b> · полная настольная версия</span>
-        <span class="badge"><b>Android</b> · нативное приложение</span>
-        <span class="badge"><b>Бесплатно</b> · без регистрации и интернета</span>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-bar"><i class="art-dot"></i><i class="art-dot"></i><i class="art-dot"></i><span class="art-title">Так выглядит урок в SlideShow Pro</span></div>
+        <div class="art-tv">
+          <span class="kicker">Города России · слайд 1 из 104</span>
+          <h3>Москва</h3>
+          <p>Столица России, крупнейший город страны</p>
+          <span class="tagline">ТВ: только слайд, без кнопок</span>
+        </div>
+        <div class="art-phone">
+          <div class="art-mini"><b>Сейчас</b>1 / 104 · Москва</div>
+          <div class="art-mini"><b>Далее</b>Санкт-Петербург</div>
+          <div class="art-mini accent"><b>Заметки</b>Только для докладчика</div>
+        </div>
       </div>
     </div>
   </div>
 
-  <section id="about">
-    <div class="wrap">
-      <span class="tag">Главная идея</span>
-      <h2>Один экран для класса, другой — для вас</h2>
-      <p class="sub">Во время урока зрители видят только материал. Вы в это время спокойно читаете заметки, готовите следующий слайд, включаете музыку или разминку и ставите звёздочки — ничего из этого никогда не попадает на ТВ.</p>
-      <div class="grid two">
-        <div class="card">
-          <span class="tag">Телевизор / проектор</span>
-          <h3>Чистый слайд на весь экран</h3>
-          <p>Только текущий слайд, растянутый на 100% экрана. Никаких превью, кнопок, панелей и рамок. Поддерживаются чёрный и белый экран, заморозка картинки и видео-разминки.</p>
-          <div class="screen-visual"><span>Только текущий слайд</span></div>
+  <section id="demo">
+    <div class="wrap reveal">
+      <span class="tag">Интерактивное демо</span>
+      <h2>Попробуйте разделение экранов прямо здесь</h2>
+      <p class="sub">Это мини-копия управления SlideShow Pro: листайте слайды, пробуйте чёрный/белый экран, заморозку и звёздочки. Обратите внимание — на «ТВ» никогда не попадают заметки, кнопки и следующий слайд. Клавиши ← и → тоже работают.</p>
+      <div class="demo" id="demoBox" tabindex="0">
+        <div class="demo-top">
+          <div class="demo-label"><i class="live-dot"></i>Живой пример · 8 слайдов из «Города России»</div>
+          <div class="demo-label" id="demoCounter" style="color:var(--muted)">Слайд 1 / 8</div>
         </div>
-        <div class="card">
-          <span class="tag">Телефон / ноутбук</span>
-          <h3>Режим докладчика</h3>
-          <p>Текущий и следующий слайд рядом, полный текст заметок, счётчик слайдов, таймер урока, звёздочки по именам, музыка и все кнопки управления под рукой.</p>
-          <div class="screen-visual"><span>Текущий · Следующий · Заметки</span></div>
+        <div class="demo-grid">
+          <div class="screen">
+            <div class="screen-head"><span>📺 Телевизор / проектор (зрители)</span><span id="tvMode">обычный</span></div>
+            <div class="tv-stage" id="tvStage">
+              <span class="city" id="tvCity">Города России</span>
+              <h3 id="tvTitle">Москва</h3>
+              <p id="tvText">Столица России, крупнейший город страны</p>
+              <span class="state-badge" id="tvBadge" style="display:none"></span>
+            </div>
+          </div>
+          <div class="screen">
+            <div class="screen-head"><span>📱 Телефон / ноутбук (докладчик)</span><span>все кнопки</span></div>
+            <div class="presenter">
+              <div class="p-row">
+                <div class="p-box"><div class="lbl">Сейчас</div><div class="val" id="pCurrent">1 / 8 · Москва</div></div>
+                <div class="p-box next"><div class="lbl">Далее</div><div class="val" id="pNext">Санкт-Петербург</div></div>
+              </div>
+              <div class="p-notes"><b>Заметки докладчика</b><span id="pNotes">Задать вопрос про Красную площадь, показать герб города.</span></div>
+              <div class="p-stats">
+                <span class="chip-stat">⏱ <b id="pTimer">00:00</b></span>
+                <span class="chip-stat">⭐ <b id="pStars">0</b></span>
+                <span class="chip-stat">❄️ <b id="pFrozen">нет</b></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-controls">
+          <button class="btn ghost small" id="dPrev">← Назад</button>
+          <button class="btn primary small" id="dNext">Вперёд →</button>
+          <button class="btn ghost small" id="dBlack">⬛ Чёрный</button>
+          <button class="btn ghost small" id="dWhite">⬜ Белый</button>
+          <button class="btn ghost small" id="dFreeze">❄️ Заморозка</button>
+          <button class="btn secondary small" id="dStar">⭐ +1</button>
+          <button class="btn ghost small" id="dReset">Сброс</button>
+          <div class="dots" id="demoDots"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="features">
-    <div class="wrap">
+  <section id="features" class="alt">
+    <div class="wrap reveal">
       <span class="tag">Возможности</span>
-      <h2>Всё, что нужно для показа на уроке</h2>
-      <p class="sub">Программа изначально создавалась под живой урок: быстро листать, не отвлекаться на интерфейс и иметь под рукой все материалы.</p>
-      <div class="grid three">
-        <div class="card feat"><div class="ico">📝</div><h3>Заметки докладчика</h3><p>Полный текст заметок к каждому из 104 слайдов виден только вам и никогда не выводится на ТВ.</p></div>
-        <div class="card feat"><div class="ico">🎬</div><h3>Разминки и видео</h3><p>В компьютерной версии — 13 видеоразминок в двух категориях; на Android видео запускается на внешний экран одной кнопкой.</p></div>
-        <div class="card feat"><div class="ico">🎵</div><h3>Фоновая музыка</h3><p>Подборки mp3 для урока, автоматическая смена треков, пауза во время разминки и продолжение после неё.</p></div>
-        <div class="card feat"><div class="ico">⭐</div><h3>Звёздочки по именам</h3><p>Начисляйте звёздочки участникам («⭐ +1 кому?») — счётчики сохраняются между запусками.</p></div>
-        <div class="card feat"><div class="ico">⏱</div><h3>Таймер и управление</h3><p>Таймер урока, переход к любому номеру слайда, клавиши ←/→/Пробел, свайпы и управление с ТВ-пульта.</p></div>
-        <div class="card feat"><div class="ico">📂</div><h3>Свои презентации</h3><p>Открывайте любой файл .pptx — программа покажет слайды и прочитает заметки докладчика.</p></div>
-        <div class="card feat"><div class="ico">⬛</div><h3>Чёрный, белый, заморозка</h3><p>Мгновенно скрыть экран, перейти в белый фон или заморозить текущую картинку на ТВ, пока вы листаете дальше.</p></div>
-        <div class="card feat"><div class="ico">🗂</div><h3>«Города России» внутри</h3><p>Готовая презентация из 104 слайдов с заметками уже встроена — можно начинать показ сразу после установки.</p></div>
-        <div class="card feat"><div class="ico">🔌</div><h3>Автопоиск второго экрана</h3><p>Подключили HDMI или Wi-Fi Display — окно для зрителей откроется автоматически; кнопка «Экраны» повторит поиск вручную.</p></div>
+      <h2>Всё, что нужно для живого урока</h2>
+      <p class="sub">Ищите по названию или выбирайте категорию — 18 функций, которые работают офлайн и не отвлекают внимание зрителей.</p>
+      <div class="toolbar">
+        <div class="search"><span>🔎</span><input id="featSearch" type="search" placeholder="Например: заметки, музыка, ТВ, звёздочки..."></div>
+        <div class="filters" id="featFilters">
+          <button class="filter active" data-cat="all">Все</button>
+          <button class="filter" data-cat="экраны">Экраны</button>
+          <button class="filter" data-cat="урок">Для урока</button>
+          <button class="filter" data-cat="медиа">Медиа</button>
+          <button class="filter" data-cat="файлы">Файлы</button>
+        </div>
+      </div>
+      <div class="grid three" id="featGrid">
+        <div class="card feat" data-cat="экраны" data-k="телевизор тв экран слайд проектор аудиенция"><div class="ico">📺</div><span class="cat">Экраны</span><h3>Чистый слайд на ТВ</h3><p>На внешнем экране только текущий слайд на 100%, без рамок, панелей и превью.</p></div>
+        <div class="card feat" data-cat="экраны" data-k="докладчик телефон ноутбук следующий слайд"><div class="ico">📱</div><span class="cat">Экраны</span><h3>Режим докладчика</h3><p>Текущий и следующий слайд рядом, заметки, счётчик и таймер только на вашем устройстве.</p></div>
+        <div class="card feat" data-cat="экраны" data-k="автопоиск hdmi wi-fi display второй экран подключение"><div class="ico">🔌</div><span class="cat">Экраны</span><h3>Автопоиск второго экрана</h3><p>HDMI или Wi-Fi Display определяются сами; кнопка «Экраны» повторяет поиск вручную.</p></div>
+        <div class="card feat" data-cat="урок" data-k="заметки докладчика текст подсказки"><div class="ico">📝</div><span class="cat">Для урока</span><h3>Заметки докладчика</h3><p>Полный текст заметок к каждому из 104 слайдов виден только вам и никогда не выводится на ТВ.</p></div>
+        <div class="card feat" data-cat="урок" data-k="звёздочки имена баллы начисление участники"><div class="ico">⭐</div><span class="cat">Для урока</span><h3>Звёздочки по именам</h3><p>«⭐ +1 кому?» начисляет баллы участникам, счётчики сохраняются между запусками.</p></div>
+        <div class="card feat" data-cat="урок" data-k="таймер урока время секундомер"><div class="ico">⏱</div><span class="cat">Для урока</span><h3>Таймер урока</h3><p>Следите за временем, не переключаясь на телефон или часы.</p></div>
+        <div class="card feat" data-cat="урок" data-k="чёрный белый экран заморозка пауза скрыть"><div class="ico">⬛</div><span class="cat">Для урока</span><h3>Чёрный, белый, заморозка</h3><p>Мгновенно скрыть картинку, сменить фон или заморозить ТВ, пока вы листаете дальше.</p></div>
+        <div class="card feat" data-cat="урок" data-k="переход номер слайда клавиши стрелки пробел пульт свайп"><div class="ico">🎮</div><span class="cat">Для урока</span><h3>Любой способ листать</h3><p>Кнопки, свайпы, клавиши ←/→/Пробел, ТВ-пульт и переход к номеру слайда.</p></div>
+        <div class="card feat" data-cat="урок" data-k="лазерная указка указатель подсветка"><div class="ico">🔴</div><span class="cat">Для урока</span><h3>Лазерная указка</h3><p>В компьютерной версии — указатель на экране для пояснения деталей слайда.</p></div>
+        <div class="card feat" data-cat="медиа" data-k="разминки видео капитан краб физкультминутка"><div class="ico">🎬</div><span class="cat">Медиа</span><h3>Реальные видеоразминки</h3><p>13 видео в двух категориях, работают без интернета; музыка на это время ставится на паузу.</p></div>
+        <div class="card feat" data-cat="медиа" data-k="музыка mp3 фон подборки треки"><div class="ico">🎵</div><span class="cat">Медиа</span><h3>Фоновая музыка</h3><p>31 композиция в трёх подборках, авто-смена треков и свои mp3/wav.</p></div>
+        <div class="card feat" data-cat="медиа" data-k="видео на тв внешний экран проигрыватель"><div class="ico">📽</div><span class="cat">Медиа</span><h3>Видео на внешний экран</h3><p>На Android видео запускается на ТВ одной кнопкой, а управление остаётся на телефоне.</p></div>
+        <div class="card feat" data-cat="файлы" data-k="города россии 104 слайда встроенная презентация"><div class="ico">🗂</div><span class="cat">Файлы</span><h3>«Города России» внутри</h3><p>Готовая презентация из 104 слайдов с заметками уже встроена — начинайте сразу.</p></div>
+        <div class="card feat" data-cat="файлы" data-k="pptx импорт открыть свою презентацию парсер"><div class="ico">📂</div><span class="cat">Файлы</span><h3>Свои презентации .pptx</h3><p>Откройте любой PPTX: программа покажет слайды и прочитает заметки докладчика.</p></div>
+        <div class="card feat" data-cat="файлы" data-k="настройки темы шрифты дизайн 31;"><div class="ico">🎨</div><span class="cat">Файлы</span><h3>31 настройка оформления</h3><p>Темы, акценты под цвета презентации, шрифты, авто-переход, счётчик и резервная копия.</p></div>
+        <div class="card feat" data-cat="файлы" data-k="кэш предзагрузка быстро перелистывание офлайн"><div class="ico">⚡</div><span class="cat">Файлы</span><h3>Мгновенное листание</h3><p>Предзагрузка и дисковый кэш: слайды переключаются без задержек и без сети.</p></div>
+        <div class="card feat" data-cat="файлы" data-k="один файл exe запуск без установки python"><div class="ico">📦</div><span class="cat">Файлы</span><h3>Один файл для Windows</h3><p>Скачали `.exe` и запустили: никаких архивов, установщиков и Python.</p></div>
+        <div class="card feat" data-cat="файлы" data-k="бесплатно офлайн приватность без регистрации"><div class="ico">🛡</div><span class="cat">Файлы</span><h3>Офлайн и приватно</h3><p>Без регистрации, облачных сервисов и отправки данных — всё хранится на вашем устройстве.</p></div>
+      </div>
+      <div class="empty" id="featEmpty">Ничего не нашлось — попробуйте другой запрос 🙂</div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="wrap reveal">
+      <span class="tag">Сравнение</span>
+      <h2>Какая версия подойдёт вам?</h2>
+      <p class="sub">Обе версии бесплатны, работают без интернета и содержат «Города России» (104 слайда). Отличаются только возможностями платформы.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Возможность</th><th>💻 Windows (один .exe)</th><th>📱 Android (.apk)</th></tr></thead>
+          <tbody>
+            <tr><td><b>На ТВ только текущий слайд</b></td><td class="yes">✔ второй экран / проектор</td><td class="yes">✔ Presentation API</td></tr>
+            <tr><td><b>Режим докладчика + заметки</b></td><td class="yes">✔</td><td class="yes">✔</td></tr>
+            <tr><td><b>104 слайда «Города России»</b></td><td class="yes">✔</td><td class="yes">✔</td></tr>
+            <tr><td><b>13 видеоразминок и 31 мелодия внутри</b></td><td class="yes">✔</td><td class="no">— музыка есть, видео запускается с устройства</td></tr>
+            <tr><td><b>31 настройка, темы, лазерная указка</b></td><td class="yes">✔</td><td class="no">— упрощённые настройки</td></tr>
+            <tr><td><b>Импорт своих .pptx</b></td><td class="yes">✔</td><td class="yes">✔ встроенный офлайн-парсер</td></tr>
+            <tr><td><b>Звёздочки, таймер, чёрный/белый, заморозка</b></td><td class="yes">✔</td><td class="yes">✔</td></tr>
+            <tr><td><b>Подключение к ТВ</b></td><td>HDMI / кабель</td><td>USB-C → HDMI или Wi-Fi Display</td></tr>
+            <tr><td><b>Размер файла</b></td><td>614 МБ</td><td>35 МБ</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
-  <section id="download" class="download">
-    <div class="wrap">
+  <section id="download" class="alt download">
+    <div class="wrap reveal">
       <span class="tag">Скачать</span>
       <h2>Выберите свою версию</h2>
-      <p class="sub">Обе версии бесплатны и работают без интернета. Файлы хранятся в официальном релизе <b>v1.0</b> на GitHub.</p>
+      <p class="sub">Обе версии бесплатны и работают офлайн. Файлы хранятся в официальном релизе <b>v1.0</b> на GitHub — без рекламы и скрытых установщиков.</p>
       <div class="grid two">
         <div class="dlcard featured" id="cardWindows">
           <span class="best-tag">✔ Подходит для вашего устройства</span>
           <span class="os">💻 Компьютерная версия · Windows</span>
           <h3>SlideShow Pro для Windows</h3>
           <ul>
-            <li>Полная настольная программа: 31 настройка, дизайн-темы, лазерная указка, авто-переход слайдов</li>
-            <li>13 видеоразминок и 31 фоновая музыкальная композиция внутри архива</li>
-            <li>Презентация «Города России» (104 слайда) и заметки к ним</li>
-            <li>Один файл .exe: просто скачайте и запустите двойным кликом, без распаковки, установки и Python</li>
+            <li><b>Один файл .exe</b>: скачали и запустили двойным кликом</li>
+            <li>31 настройка, дизайн-темы, лазерная указка, авто-переход</li>
+            <li>13 видеоразминок и 31 фоновая мелодия внутри</li>
+            <li>104 слайда «Города России» и заметки к ним</li>
           </ul>
-          <a class="btn primary" href="https://github.com/r4946145-crypto/slideshow-pro-android/releases/download/v1.0/SlideShowPro-Windows.exe">⬇ Скачать компьютерную версию (.exe, 614 МБ)</a>
-          <div class="meta">При первом запуске сам один раз распакуется и откроет программу. <a style="color:var(--accent2)" href="https://github.com/r4946145-crypto/slideshow-pro-android/releases/download/v1.0/SlideShowPro-Windows.zip">Запасной вариант — ZIP-архив</a>.</div>
+          <a class="btn primary" id="winMainBtn" href="https://github.com/r4946145-crypto/slideshow-pro-android/releases/download/v1.0/SlideShowPro-Windows.exe">⬇ Скачать одним файлом (.exe, 614 МБ)</a>
+          <div class="dl-extras">
+            <button class="btn ghost small copy-link" data-url="https://github.com/r4946145-crypto/slideshow-pro-android/releases/download/v1.0/SlideShowPro-Windows.exe">🔗 Скопировать ссылку</button>
+            <a class="btn ghost small" href="https://github.com/r4946145-crypto/slideshow-pro-android/releases/download/v1.0/SlideShowPro-Windows.zip">📦 Запасной ZIP</a>
+          </div>
+          <div class="hashbox" title="SHA-256 файла .exe"><code>sha256:eae1e9f9a5305e16becc8862be53cd8948fdd889cacf54bda9f7054d9d76bda2</code><button class="copybtn" data-copy="eae1e9f9a5305e16becc8862be53cd8948fdd889cacf54bda9f7054d9d76bda2">Копировать</button></div>
+          <div class="meta">При первом запуске сам один раз распакуется в `%LOCALAPPDATA%\SlideShowPro\app` и откроет программу. Windows 10/11.</div>
         </div>
         <div class="dlcard" id="cardAndroid">
           <span class="best-tag">✔ Подходит для вашего устройства</span>
@@ -189,40 +451,113 @@ footer a:hover{text-decoration:underline}
           <h3>SlideShow Pro для Android</h3>
           <ul>
             <li>Нативная программа на Kotlin с Android Presentation API</li>
-            <li>Телефон — режим докладчика, ТВ — только один слайд на весь экран</li>
+            <li>Телефон — режим докладчика, ТВ — только один слайд</li>
             <li>Встроенные 104 слайда «Города России», заметки, таймер, звёздочки, музыка</li>
             <li>Импорт своих .pptx прямо с телефона</li>
           </ul>
-          <a class="btn secondary" href="https://github.com/r4946145-crypto/slideshow-pro-android/releases/download/v1.0/SlideShowPro-Android-v1.0.apk">⬇ Скачать для Android (.apk, 35 МБ)</a>
+          <a class="btn secondary" id="androidMainBtn" href="https://github.com/r4946145-crypto/slideshow-pro-android/releases/download/v1.0/SlideShowPro-Android-v1.0.apk">⬇ Скачать для Android (.apk, 35 МБ)</a>
+          <div class="dl-extras">
+            <button class="btn ghost small copy-link" data-url="https://github.com/r4946145-crypto/slideshow-pro-android/releases/download/v1.0/SlideShowPro-Android-v1.0.apk">🔗 Скопировать ссылку</button>
+            <a class="btn ghost small" href="https://github.com/r4946145-crypto/slideshow-pro-android/releases/tag/v1.0">📄 Страница релиза</a>
+          </div>
+          <div class="hashbox" title="SHA-256 файла .apk"><code>sha256:4f19302de92c3ac4b7c86e002dcebcce7469df0e93f28edf3f52a696aca75d15</code><button class="copybtn" data-copy="4f19302de92c3ac4b7c86e002dcebcce7469df0e93f28edf3f52a696aca75d15">Копировать</button></div>
           <div class="meta">Android 7.0 и новее. При установке разрешите «Установку из неизвестных источников».</div>
         </div>
       </div>
-      <p class="sub" style="margin-top:24px;margin-bottom:0">Все файлы также доступны на странице <a style="color:var(--accent2)" href="https://github.com/r4946145-crypto/slideshow-pro-android/releases/tag/v1.0">релиза v1.0 →</a></p>
+      <div class="qrrow">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAN4AAADeCAIAAADdBSngAAAE6UlEQVR4nO3dvXHrRhhAUcnjnLELcf8FuBDHrIAuAA4wmP25AM+JJYLmu7P0JwCL38/n8wM9f+x+A/D/pEmUNImSJlHSJEqaREmTKGkSJU2ipEmUNIn688wPvf76+2ef97//XHiH135r1NHPvM7KT/W99ejXPlWrJlHSJEqaREmTKGly5wn92oR1zbXJsfZ++n956H+GVk2ipEmUNImSJlHS5FkT+t6pcNQ561E/c+bo87wuTfHXXvmMUUe3ahIlTaKkSZQ0iZImT5/Q97o2a197nZVT83vQf9cdWTWJkiZR0iRKmkRJk6iHTOjXnJl2R83I866Wfz10ZrdqEiVNoqRJlDSJkiZPn9D7U+GZGXnU9H1m0u9P3++t/6ZWTaKkSZQ0iZImUdLkWRP63p3Ar9l7Z/q8Y73zZ/mvsWoSJU2ipEmUNImSJnee0Pvnx+e953l3go+a/Y+u3XFfY9UkSppESZMoaRIlTaJ+P5/PxlnyjFHXmY+adudNzfOusT/a++91hlWTKGkSJU2ipEmUNLnzhH5HK+/grl0ffjTqmXHznnN3ZNUkSppESZMoaRIlTZ4+oY96Svg3n+med/38Ue09H1k1iZImUdIkSppESZOoG5xDXzmzj/qtUV4L73k/81ujOIfOjflCJ0qaREmTKGly553i9l4Rfca8c7t7d4F7T9tbvnb1wpFVkyhpEiVNoqRJlDR5+vPQV96hvPK+71HHGjU1v6fN47VP3qpJlDSJkiZR0iRKmjx9Qt97Dn3eHL3yqvIzr/OaNlnPu6P82utYNYmSJlHSJEqaREmTZ03oK3cwmzc5jppb9+7w9spfz3+NVZMoaRIlTaKkSZQ0edaEPuqc9by7mM9MjvPOEY/aX+496GfuuPu9VZMoaRIlTaKkSZQ0ufNe7vP2PTtj7yufOda8u8Xf0/6CMe/onofOw/lCJ0qaREmTKGnyrKetPWNOnPdb87y2XvO/8vOxahIlTaKkSZQ0iZIm37dT3Cij9kY7M13u3XG9tm/ekb3cwRc6Vf5fkyhpEiVNnvU89P5522tWzsij7jF/DdrLzn3ocIovdKKkSZQ0iZImTz+Hfsa8J4XN+4vBvGl33kR8tHL/eXu583C+0ImSJlHSJEqaPH1C7z9xbO+133ufh340bx4f9Q6tmkRJkyhpEiVNoqTJ951DnzfN1a5y3/ueX1s/Q+fQ+Tq+0ImSJlHSJEqaRC29yv1o1My+d4+1vbugvwbtd3fGyivhrZpESZMoaRIlTaKkyZ0n9FF7mo061sr93q8d/drPzPNe+N/lPnQezhc6UdIkSppESZNn7eW+0nHim7czW23P81fs2viVr2zVJEqaREmTKGkSJU2edZX7yqefn/mZeU8uW7kL3MqnqL9j+/gdWTWJkiZR0iRKmkRJk+/by/2Mlc9Vr/3loX9//Rnz9sy3ahIlTaKkSZQ0iZImUZt3iltp5Q7n857z/t76bLWVrJpESZMoaRIlTaKkSdQXTej9e7Hn3Yf+WnjvvJ3ieDhf6ERJkyhpEiVNnj6hz7s+fNSxRu0mN+o+62uvXLsLfh6rJlHSJEqaREmTKGkS9fv5fG63l/vK6XLl09+uvfIZe589Zy93HsUXOlHSJEqaREmTO0/osJ5VkyhpEiVNoqRJlDSJkiZR0iRKmkRJkyhpEiVNfpr+Ayfxv3a9ThMzAAAAAElFTkSuQmCC" alt="QR-код сайта" loading="lazy">
+        <div><b>Откройте сайт на телефоне</b>Наведите камеру на QR-код, чтобы скачать Android-версию сразу на телефон. Или отправьте ссылку себе в мессенджер кнопкой «Поделиться» сверху.</div>
+      </div>
     </div>
   </section>
 
-  <section id="how">
-    <div class="wrap">
+  <section id="start">
+    <div class="wrap reveal">
       <span class="tag">Быстрый старт</span>
-      <h2>Как начать показ</h2>
-      <p class="sub">Два сценария — за пару минут всё готово к уроку.</p>
-      <div class="grid two">
-        <div class="card">
-          <h3>💻 На компьютере</h3>
-          <ol class="steps" style="margin-top:16px">
-            <li><div><b>Скачайте и распакуйте ZIP</b><span>Откройте папку SlideShowPro, ярлык «SlideShow Pro» на рабочем столе или файл «SlideShow Pro.vbs».</span></div></li>
-            <li><div><b>Подключите ТВ / проектор</b><span>Второй экран определится автоматически; при необходимости включите режим «Повторить» или «Расширить» в Windows.</span></div></li>
-            <li><div><b>Нажмите «Показ (докладчик)»</b><span>На ноутбуке — панель с заметками, на ТВ — только слайд. Листайте стрелками или Пробелом.</span></div></li>
-          </ol>
+      <h2>Готов к уроку за пару минут</h2>
+      <p class="sub">Отмечайте выполненные шаги — прогресс сохранится в браузере.</p>
+      <div class="tabs">
+        <button class="tab active" data-step="win">💻 На компьютере</button>
+        <button class="tab" data-step="and">📱 На телефоне</button>
+        <button class="btn ghost small" id="resetSteps" style="margin-left:auto">Сбросить отметки</button>
+      </div>
+      <div class="progressline"><i id="stepBar"></i></div>
+      <div class="checkwrap" id="stepsWin">
+        <label class="check"><input type="checkbox" data-step-id="w1"><div><b>Скачайте SlideShowPro-Windows.exe</b><span>Один файл 614 МБ, распаковка и установщик не нужны.</span></div></label>
+        <label class="check"><input type="checkbox" data-step-id="w2"><div><b>Запустите файл двойным кликом</b><span>При первом запуске программа один раз подготовит файлы и откроется сама.</span></div></label>
+        <label class="check"><input type="checkbox" data-step-id="w3"><div><b>Подключите ТВ или проектор</b><span>Второй экран определится автоматически; при необходимости включите «Расширить» в Windows.</span></div></label>
+        <label class="check"><input type="checkbox" data-step-id="w4"><div><b>Нажмите «Показ (докладчик)»</b><span>На ноутбуке — панель с заметками, на ТВ — только слайд. Листайте стрелками или Пробелом.</span></div></label>
+      </div>
+      <div class="checkwrap" id="stepsAnd" style="display:none">
+        <label class="check"><input type="checkbox" data-step-id="a1"><div><b>Скачайте SlideShowPro-Android-v1.0.apk</b><span>35 МБ, файл можно сразу открыть на телефоне.</span></div></label>
+        <label class="check"><input type="checkbox" data-step-id="a2"><div><b>Разрешите установку из неизвестных источников</b><span>Android спросит об этом при установке APK.</span></div></label>
+        <label class="check"><input type="checkbox" data-step-id="a3"><div><b>Подключите телефон к ТВ</b><span>USB-C → HDMI или беспроводной экран / Wi-Fi Display. Внешний экран откроется сам.</span></div></label>
+        <label class="check"><input type="checkbox" data-step-id="a4"><div><b>Листайте на телефоне</b><span>Кнопки, свайп или пульт: на ТВ только текущий слайд, на телефоне — заметки и следующий слайд.</span></div></label>
+      </div>
+    </div>
+  </section>
+
+  <section id="desk" class="alt">
+    <div class="wrap reveal">
+      <span class="tag">Мини-кабинет докладчика</span>
+      <h2>Попробуйте инструменты урока прямо на сайте</h2>
+      <p class="sub">Тот же таймер и те же звёздочки по именам, что и в приложении. Удобно для репетиции — состояние сохраняется в браузере.</p>
+      <div class="desk">
+        <div class="card timerbox">
+          <span class="tag" style="margin-bottom:0">⏱ Таймер урока</span>
+          <div class="timer-display" id="deskTimer">00:00</div>
+          <div class="timer-controls">
+            <button class="btn primary small" id="tStart">▶ Старт</button>
+            <button class="btn ghost small" id="tPause">⏸ Пауза</button>
+            <button class="btn ghost small" id="tReset">↺ Сброс</button>
+            <button class="btn secondary small" id="tLap">⏱ Отметка</button>
+          </div>
+          <p style="margin:14px 0 0;color:var(--muted);font-size:13px" id="lapText">Отметок пока нет</p>
         </div>
-        <div class="card">
-          <h3>📱 На телефоне</h3>
-          <ol class="steps" style="margin-top:16px">
-            <li><div><b>Установите APK</b><span>Скачайте файл на телефон и разрешите установку из неизвестных источников.</span></div></li>
-            <li><div><b>Подключите телефон к ТВ</b><span>HDMI-адаптер (USB-C → HDMI) или беспроводной экран / Wi-Fi Display. Внешний экран откроется сам.</span></div></li>
-            <li><div><b>Листайте на телефоне</b><span>Кнопки, свайп или пульт: на ТВ всегда только текущий слайд, на телефоне — заметки и следующий слайд.</span></div></li>
-          </ol>
+        <div class="card starbox">
+          <span class="tag" style="margin-bottom:0">⭐ Звёздочки по именам</span>
+          <div class="star-list" id="starList"></div>
+          <div class="addrow">
+            <input id="starName" type="text" maxlength="24" placeholder="Имя участника, например Маша">
+            <button class="btn secondary small" id="starAdd">+ Добавить</button>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px"><button class="btn ghost small" id="starReset">Сбросить счётчики</button></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="keys">
+    <div class="wrap reveal">
+      <span class="tag">Управление</span>
+      <h2>Горячие клавиши и пульт</h2>
+      <p class="sub">В компьютерной версии можно не тянуться к мыши, а на ТВ работают обычные клавиши пульта.</p>
+      <div class="keys">
+        <div class="keycard"><kbd>←</kbd><kbd>→</kbd><kbd>Пробел</kbd><span>Предыдущий / следующий слайд</span></div>
+        <div class="keycard"><kbd>Home</kbd><kbd>End</kbd><span>Первый / последний слайд</span></div>
+        <div class="keycard"><kbd>G</kbd><span>Переход к номеру слайда</span></div>
+        <div class="keycard"><kbd>B</kbd><span>Чёрный экран на ТВ</span></div>
+        <div class="keycard"><kbd>W</kbd><span>Белый экран на ТВ</span></div>
+        <div class="keycard"><kbd>F</kbd><span>Заморозить картинку на ТВ</span></div>
+        <div class="keycard"><kbd>P</kbd><span>Лазерная указка (Windows)</span></div>
+        <div class="keycard"><kbd>Esc</kbd><span>Завершить показ</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt">
+    <div class="wrap reveal">
+      <span class="tag">Вопросы</span>
+      <h2>Часто спрашивают</h2>
+      <div class="faq">
+        <details open><summary>Это бесплатно?</summary><p>Да. Обе версии бесплатны, без регистрации, рекламы и подписок. В приложении нет покупок.</p></details>
+        <details><summary>Работает ли без интернета?</summary><p>Да, полностью офлайн. Все 104 слайда, заметки, музыка и видеоразминки в компьютерной версии лежат внутри файла.</p></details>
+        <details><summary>Нужно ли распаковывать .exe?</summary><p>Нет. Скачайте один файл <code>SlideShowPro-Windows.exe</code> и запустите двойным кликом. При первом запуске он сам один раз подготовит данные и откроет программу. ZIP оставлен только как запасной вариант.</p></details>
+        <details><summary>Почему на телефоне и на ТВ разный экран?</summary><p>Это главная идея программы: на ТВ выводится только текущий слайд через Presentation API (Android) или второй экран (Windows), а заметки, кнопки и следующий слайд остаются на вашем устройстве.</p></details>
+        <details><summary>Можно ли показать свою презентацию?</summary><p>Да. В Windows нажмите «Открыть презентацию» и выберите .pptx; на Android есть «Открыть PPTX» со встроенным офлайн-парсером, который читает слайды и заметки.</p></details>
+        <details><summary>Можно ли выложить приложение в Google Play?</summary><p>Да, Android-версия совместима с требованиями Google Play (target SDK 36). Для публикации нужен подписанный AAB и аккаунт разработчика — файлы можно собрать из исходников репозитория через GitHub Actions.</p></details>
+        <details><summary>Где хранятся звёздочки и настройки?</summary><p>На вашем устройстве: счётчики, имена участников и настройки сохраняются локально между запусками и никуда не отправляются.</p></details>
+        <details><summary>Как подключить телефон к телевизору?</summary><p>Проще всего HDMI-адаптер USB-C → HDMI. Также подойдёт беспроводной экран / Wi-Fi Display в настройках телефона и ТВ. Внешний экран определяется автоматически.</p></details>
       </div>
     </div>
   </section>
@@ -230,24 +565,100 @@ footer a:hover{text-decoration:underline}
 
 <footer>
   <div class="wrap row">
-    <div>SlideShow Pro · бесплатная программа для показа презентаций на уроке</div>
-    <div><a href="https://github.com/r4946145-crypto/slideshow-pro-android/releases/tag/v1.0">Релиз v1.0</a> · <a href="https://github.com/r4946145-crypto/slideshow-pro-android">Исходный код на GitHub</a></div>
+    <div>SlideShow Pro · бесплатная программа для показа презентаций на уроке · <a href="https://r4946145-crypto.github.io/slideshow-pro-android/sitemap.xml">Карта сайта</a></div>
+    <div><a href="https://github.com/r4946145-crypto/slideshow-pro-android/releases/tag/v1.0">Релиз v1.0</a> · <a href="https://github.com/r4946145-crypto/slideshow-pro-android">Исходный код на GitHub</a> · <a href="https://github.com/r4946145-crypto/slideshow-pro-android/issues">Сообщить о проблеме</a></div>
   </div>
 </footer>
+<button id="totop" title="Наверх">↑</button>
+<div class="toast" id="toast">Скопировано</div>
+
 <script>
 (function(){
-  const WIN = "https://github.com/r4946145-crypto/slideshow-pro-android/releases/download/v1.0/SlideShowPro-Windows.exe";
-  const AND = "https://github.com/r4946145-crypto/slideshow-pro-android/releases/download/v1.0/SlideShowPro-Android-v1.0.apk";
-  const ua = navigator.userAgent || "";
-  const isAndroid = /Android/i.test(ua);
-  const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
-  const isWindows = /Windows/i.test(ua) || /Win/i.test(navigator.platform || "");
-  const btn = document.getElementById("autoDownload");
-  const note = document.getElementById("detectNote");
-  const cw = document.getElementById("cardWindows");
-  const ca = document.getElementById("cardAndroid");
-  let android = isAndroid || (isMobile && !isWindows);
-  function apply(){
+  var toastEl = document.getElementById("toast");
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2200);
+  }
+  function copy(text, msg){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ toast(msg || "Скопировано"); }).catch(function(){ fallbackCopy(text, msg); });
+    } else fallbackCopy(text, msg);
+  }
+  function fallbackCopy(text, msg){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast(msg || "Скопировано"); } catch(e) { toast("Не удалось скопировать"); }
+    document.body.removeChild(ta);
+  }
+  function store(key, val){
+    try { if (val === undefined) return JSON.parse(localStorage.getItem("ssp:" + key)); localStorage.setItem("ssp:" + key, JSON.stringify(val)); } catch(e) { return null; }
+  }
+
+  /* Theme */
+  var theme = store("theme") || "dark";
+  document.documentElement.setAttribute("data-theme", theme);
+  var themeBtn = document.getElementById("themeBtn");
+  function paintTheme(){ themeBtn.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "🌙" : "☀️"; }
+  paintTheme();
+  themeBtn.addEventListener("click", function(){
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    store("theme", next);
+    paintTheme();
+  });
+
+  /* Menu, progress, back to top, reveal */
+  document.getElementById("menuBtn").addEventListener("click", function(){
+    document.getElementById("navlinks").classList.toggle("open");
+  });
+  document.querySelectorAll("#navlinks a").forEach(function(a){
+    a.addEventListener("click", function(){ document.getElementById("navlinks").classList.remove("open"); });
+  });
+  var progressEl = document.getElementById("progress");
+  var totop = document.getElementById("totop");
+  window.addEventListener("scroll", function(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progressEl.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + "%";
+    totop.classList.toggle("show", window.scrollY > 500);
+  });
+  totop.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, {threshold:.08});
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+
+  /* Share & copy buttons */
+  document.getElementById("shareBtn").addEventListener("click", function(){
+    var url = "https://r4946145-crypto.github.io/slideshow-pro-android/";
+    if (navigator.share) navigator.share({title:"SlideShow Pro", text:"Программа для показа презентаций на уроке", url:url}).catch(function(){});
+    else copy(url, "Ссылка на сайт скопирована");
+  });
+  document.querySelectorAll(".copy-link").forEach(function(b){
+    b.addEventListener("click", function(){ copy(b.getAttribute("data-url"), "Прямая ссылка скопирована"); });
+  });
+  document.querySelectorAll(".copybtn").forEach(function(b){
+    b.addEventListener("click", function(){ copy(b.getAttribute("data-copy"), "Контрольная сумма скопирована"); });
+  });
+
+  /* Device detection */
+  var WIN = "https://github.com/r4946145-crypto/slideshow-pro-android/releases/download/v1.0/SlideShowPro-Windows.exe";
+  var AND = "https://github.com/r4946145-crypto/slideshow-pro-android/releases/download/v1.0/SlideShowPro-Android-v1.0.apk";
+  var ua = navigator.userAgent || "";
+  var isAndroid = /Android/i.test(ua);
+  var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+  var isWindows = /Windows/i.test(ua) || /Win/i.test(navigator.platform || "");
+  var android = isAndroid || (isMobile && !isWindows);
+  var btn = document.getElementById("autoDownload");
+  var note = document.getElementById("detectNote");
+  var cw = document.getElementById("cardWindows");
+  var ca = document.getElementById("cardAndroid");
+  function applyDevice(){
     btn.href = android ? AND : WIN;
     btn.textContent = android ? "⬇ Скачать для Android (.apk, 35 МБ)" : "⬇ Скачать для Windows (.exe, один файл)";
     cw.classList.toggle("best", !android);
@@ -255,9 +666,172 @@ footer a:hover{text-decoration:underline}
     note.innerHTML = "Определили устройство: <b>" + (android ? "телефон / планшет" : "компьютер") + "</b> · " +
       '<a href="#" id="switchDevice">скачать для ' + (android ? "компьютера" : "телефона") + "</a> · " +
       '<a href="#download">все версии</a>';
-    document.getElementById("switchDevice").addEventListener("click", function(e){ e.preventDefault(); android = !android; apply(); });
+    document.getElementById("switchDevice").addEventListener("click", function(e){ e.preventDefault(); android = !android; applyDevice(); });
   }
-  apply();
+  applyDevice();
+
+  /* Interactive two-screen demo */
+  var slides = [
+    {city:"Города России", title:"Москва", text:"Столица России, крупнейший город страны", notes:"Задать вопрос про Красную площадь, показать герб города."},
+    {city:"Города России", title:"Санкт-Петербург", text:"Город на Неве, основанный Петром I", notes:"Отметить Эрмитаж и разводные мосты."},
+    {city:"Города России", title:"Казань", text:"Столица Татарстана, город на Волге", notes:"Упомянуть Казанский кремль и мечеть Кул-Шариф."},
+    {city:"Города России", title:"Екатеринбург", text:"Крупнейший город Урала", notes:"Спросить, почему город назван в честь Екатерины I."},
+    {city:"Города России", title:"Новосибирск", text:"Научный центр Сибири", notes:"Академгородок и Новосибирский Академтеатр."},
+    {city:"Города России", title:"Сочи", text:"Курорт на Чёрном море", notes:"Олимпиада 2014 года, субтропический климат."},
+    {city:"Города России", title:"Владивосток", text:"Тихоокеанские ворота России", notes:"Русский мост, бухта Золотой Рог."},
+    {city:"Итоги урока", title:"Молодцы!", text:"Повторим названия городов и их особенности", notes:"Подвести итоги, раздать звёздочки участникам."}
+  ];
+  var di = 0, mode = "normal", frozen = false, fslide = 0, stars = 0, sec = 0;
+  var tvStage = document.getElementById("tvStage");
+  var tvBadge = document.getElementById("tvBadge");
+  var dotsEl = document.getElementById("demoDots");
+  slides.forEach(function(_, i){
+    var d = document.createElement("button");
+    d.className = "dot" + (i === 0 ? " active" : "");
+    d.setAttribute("aria-label", "Слайд " + (i + 1));
+    d.addEventListener("click", function(){ di = i; frozen = false; renderDemo(); });
+    dotsEl.appendChild(d);
+  });
+  function fmt(s){ var m = Math.floor(s/60), r = s%60; return (m<10?"0":"")+m+":"+(r<10?"0":"")+r; }
+  function renderDemo(){
+    var s = slides[frozen ? fslide : di];
+    tvStage.classList.remove("black", "white");
+    tvBadge.style.display = "none";
+    if (mode === "black") { tvStage.classList.add("black"); tvStage.querySelector(".city").textContent=""; tvStage.querySelector("h3").textContent=""; tvStage.querySelector("p").textContent=""; tvBadge.style.display="inline-block"; tvBadge.textContent="Чёрный экран"; }
+    else if (mode === "white") { tvStage.classList.add("white"); tvStage.querySelector(".city").textContent=""; tvStage.querySelector("h3").textContent=""; tvStage.querySelector("p").textContent=""; tvBadge.style.display="inline-block"; tvBadge.textContent="Белый экран"; }
+    else {
+      tvStage.querySelector(".city").textContent = s.city;
+      tvStage.querySelector("h3").textContent = s.title;
+      tvStage.querySelector("p").textContent = s.text;
+      if (frozen) { tvBadge.style.display="inline-block"; tvBadge.textContent="❄️ Картинка заморожена на слайде " + (fslide+1); }
+    }
+    document.getElementById("tvMode").textContent = mode === "normal" ? (frozen ? "заморожен" : "обычный") : mode;
+    document.getElementById("demoCounter").textContent = "Слайд " + (di+1) + " / " + slides.length;
+    document.getElementById("pCurrent").textContent = (di+1) + " / " + slides.length + " · " + slides[di].title;
+    document.getElementById("pNext").textContent = di + 1 < slides.length ? slides[di+1].title : "Конец презентации";
+    document.getElementById("pNotes").textContent = slides[di].notes;
+    document.getElementById("pTimer").textContent = fmt(sec);
+    document.getElementById("pStars").textContent = stars;
+    document.getElementById("pFrozen").textContent = frozen ? ("слайд " + (fslide+1)) : "нет";
+    Array.prototype.forEach.call(dotsEl.children, function(d, i){ d.classList.toggle("active", i === di); });
+  }
+  document.getElementById("dPrev").addEventListener("click", function(){ di = Math.max(0, di-1); mode="normal"; frozen=false; renderDemo(); });
+  document.getElementById("dNext").addEventListener("click", function(){ di = Math.min(slides.length-1, di+1); mode="normal"; frozen=false; renderDemo(); });
+  document.getElementById("dBlack").addEventListener("click", function(){ mode = mode === "black" ? "normal" : "black"; renderDemo(); });
+  document.getElementById("dWhite").addEventListener("click", function(){ mode = mode === "white" ? "normal" : "white"; renderDemo(); });
+  document.getElementById("dFreeze").addEventListener("click", function(){ if (!frozen) { frozen = true; fslide = di; mode = "normal"; } else frozen = false; renderDemo(); });
+  document.getElementById("dStar").addEventListener("click", function(){ stars++; renderDemo(); });
+  document.getElementById("dReset").addEventListener("click", function(){ di=0; mode="normal"; frozen=false; stars=0; sec=0; renderDemo(); });
+  document.addEventListener("keydown", function(e){
+    var tag = (e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea") return;
+    var r = document.getElementById("demoBox").getBoundingClientRect();
+    var demoVisible = r.top < window.innerHeight && r.bottom > 0;
+    if (!demoVisible) return;
+    if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); di = Math.min(slides.length-1, di+1); mode="normal"; frozen=false; renderDemo(); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); di = Math.max(0, di-1); mode="normal"; frozen=false; renderDemo(); }
+  });
+  setInterval(function(){ if (document.visibilityState === "visible") { sec++; document.getElementById("pTimer").textContent = fmt(sec); } }, 1000);
+  renderDemo();
+
+  /* Feature finder */
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#featGrid .feat"));
+  var activeCat = "all";
+  var q = document.getElementById("featSearch");
+  function filterFeats(){
+    var term = (q.value || "").trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(c){
+      var okCat = activeCat === "all" || c.getAttribute("data-cat") === activeCat;
+      var text = (c.textContent + " " + (c.getAttribute("data-k") || "")).toLowerCase();
+      var okQ = !term || text.indexOf(term) !== -1;
+      var vis = okCat && okQ;
+      c.classList.toggle("hide", !vis);
+      if (vis) shown++;
+    });
+    document.getElementById("featEmpty").style.display = shown ? "none" : "block";
+  }
+  q.addEventListener("input", filterFeats);
+  document.querySelectorAll("#featFilters .filter").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll("#featFilters .filter").forEach(function(x){ x.classList.remove("active"); });
+      b.classList.add("active"); activeCat = b.getAttribute("data-cat"); filterFeats();
+    });
+  });
+
+  /* Setup checklist */
+  var checked = store("steps") || {};
+  function paintSteps(){
+    document.querySelectorAll(".check input").forEach(function(cb){
+      cb.checked = !!checked[cb.getAttribute("data-step-id")];
+      cb.closest(".check").classList.toggle("done", cb.checked);
+    });
+    var total = document.querySelectorAll(".check input").length;
+    var done = document.querySelectorAll(".check input:checked").length;
+    document.getElementById("stepBar").style.width = (total ? (done/total)*100 : 0) + "%";
+  }
+  document.querySelectorAll(".check input").forEach(function(cb){
+    cb.addEventListener("change", function(){ checked[cb.getAttribute("data-step-id")] = cb.checked; store("steps", checked); paintSteps(); });
+  });
+  document.getElementById("resetSteps").addEventListener("click", function(){ checked = {}; store("steps", checked); paintSteps(); toast("Отметки сброшены"); });
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.addEventListener("click", function(){
+      document.querySelectorAll(".tab").forEach(function(x){ x.classList.remove("active"); });
+      t.classList.add("active");
+      var w = t.getAttribute("data-step") === "win";
+      document.getElementById("stepsWin").style.display = w ? "grid" : "none";
+      document.getElementById("stepsAnd").style.display = w ? "none" : "grid";
+    });
+  });
+  paintSteps();
+
+  /* Presenter desk: timer + stars */
+  var tSec = store("timer") || 0, tRun = false, laps = store("laps") || [];
+  var tDisplay = document.getElementById("deskTimer");
+  function paintTimer(){ tDisplay.textContent = fmt(tSec); }
+  document.getElementById("tStart").addEventListener("click", function(){ tRun = true; toast("Таймер запущен"); });
+  document.getElementById("tPause").addEventListener("click", function(){ tRun = false; store("timer", tSec); });
+  document.getElementById("tReset").addEventListener("click", function(){ tRun = false; tSec = 0; laps = []; store("timer", 0); store("laps", laps); paintTimer(); paintLaps(); });
+  document.getElementById("tLap").addEventListener("click", function(){ laps.push(fmt(tSec)); if (laps.length > 6) laps.shift(); store("laps", laps); paintLaps(); toast("Отметка: " + fmt(tSec)); });
+  function paintLaps(){ document.getElementById("lapText").textContent = laps.length ? "Отметки: " + laps.join(" · ") : "Отметок пока нет"; }
+  setInterval(function(){ if (tRun && document.visibilityState === "visible") { tSec++; paintTimer(); if (tSec % 5 === 0) store("timer", tSec); } }, 1000);
+  paintTimer(); paintLaps();
+
+  var starData = store("stars") || [{name:"Мама", score:0},{name:"Папа", score:0}];
+  var starList = document.getElementById("starList");
+  function paintStars(){
+    starList.innerHTML = "";
+    starData.forEach(function(item, idx){
+      var row = document.createElement("div"); row.className = "star-item";
+      var nm = document.createElement("div"); nm.className = "name"; nm.textContent = "⭐ " + item.name;
+      var sc = document.createElement("div"); sc.className = "score"; sc.textContent = item.score;
+      var acts = document.createElement("div"); acts.className = "acts";
+      var plus = document.createElement("button"); plus.textContent = "+"; plus.title = "Добавить звёздочку";
+      plus.addEventListener("click", function(){ item.score++; store("stars", starData); paintStars(); });
+      var minus = document.createElement("button"); minus.textContent = "−"; minus.title = "Убрать звёздочку";
+      minus.addEventListener("click", function(){ item.score = Math.max(0, item.score-1); store("stars", starData); paintStars(); });
+      var del = document.createElement("button"); del.textContent = "×"; del.title = "Удалить участника";
+      del.addEventListener("click", function(){ starData.splice(idx,1); store("stars", starData); paintStars(); });
+      acts.appendChild(plus); acts.appendChild(minus); acts.appendChild(del);
+      row.appendChild(nm); row.appendChild(sc); row.appendChild(acts);
+      starList.appendChild(row);
+    });
+    store("stars", starData);
+  }
+  function addStar(){
+    var inp = document.getElementById("starName");
+    var name = (inp.value || "").trim();
+    if (!name) { toast("Введите имя"); return; }
+    if (starData.length >= 12) { toast("Максимум 12 участников"); return; }
+    starData.push({name:name, score:0});
+    inp.value = "";
+    store("stars", starData); paintStars();
+    toast("Участник добавлен: " + name);
+  }
+  document.getElementById("starAdd").addEventListener("click", addStar);
+  document.getElementById("starName").addEventListener("keydown", function(e){ if (e.key === "Enter") addStar(); });
+  document.getElementById("starReset").addEventListener("click", function(){ starData.forEach(function(i){ i.score = 0; }); store("stars", starData); paintStars(); toast("Счётчики обнулены"); });
+  paintStars();
 })();
 </script>
 </body>
