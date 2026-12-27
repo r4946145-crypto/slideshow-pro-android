@@ -14,6 +14,7 @@
 <meta property="og:description" content="На ТВ — только слайд, на телефоне или ноутбуке — режим докладчика с заметками. 104 слайда «Города России», музыка и разминки. Бесплатная загрузка одним файлом.">
 <meta property="og:url" content="https://r4946145-crypto.github.io/slideshow-pro-android/">
 <link rel="canonical" href="https://r4946145-crypto.github.io/slideshow-pro-android/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffd166'/%3E%3Crect x='10' y='14' width='44' height='30' rx='5' fill='%23111c3a'/%3E%3Cpath d='M24 50h16M32 44v6' stroke='%23111c3a' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M28 22l12 7-12 7z' fill='%23ffd166'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"SlideShow Pro","alternateName":"Показ слайдов на уроке","applicationCategory":"EducationApplication","operatingSystem":"Windows, Android","description":"Бесплатная программа для показа презентаций на уроке: на ТВ только текущий слайд, на телефоне или ноутбуке режим докладчика с заметками, таймером, музыкой и разминками. Встроена презентация «Города России» (104 слайда).","url":"https://r4946145-crypto.github.io/slideshow-pro-android/","downloadUrl":["https://github.com/r4946145-crypto/slideshow-pro-android/releases/download/v1.0/SlideShowPro-Windows.exe","https://github.com/r4946145-crypto/slideshow-pro-android/releases/download/v1.0/SlideShowPro-Android-v1.0.apk"],"offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"},"author":{"@type":"Person","name":"r4946145-crypto"}}
 </script>
@@ -207,7 +208,11 @@ html[data-theme="light"] .check{background:rgba(20,40,90,.03)}
 .progressline{height:7px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:14px 0 18px}
 .progressline i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ok),var(--accent2));transition:width .3s}
 /* Presenter desk */
-.desk{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.desk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pickbox{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.pick-name{font-size:clamp(22px,3vw,30px);font-weight:800;color:var(--accent);min-height:44px;display:grid;place-items:center;margin:12px 0;transition:transform .15s}
+.pick-name.rolling{opacity:.6;transform:scale(.96)}
+.pick-hint{font-size:12.5px;color:var(--muted);margin:8px 0 14px}
 .timerbox{text-align:center;padding:28px 20px}
 .timer-display{font-size:clamp(42px,7vw,70px);font-weight:800;letter-spacing:1px;font-variant-numeric:tabular-nums;line-height:1.1;margin:8px 0 16px}
 .timer-controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
@@ -501,7 +506,7 @@ footer a:hover{text-decoration:underline}
     <div class="wrap reveal">
       <span class="tag">Мини-кабинет докладчика</span>
       <h2>Попробуйте инструменты урока прямо на сайте</h2>
-      <p class="sub">Тот же таймер и те же звёздочки по именам, что и в приложении. Удобно для репетиции — состояние сохраняется в браузере.</p>
+      <p class="sub">Тот же таймер, звёздочки по именам и случайный выбор участника, что и на уроке. Удобно для репетиции — состояние сохраняется в браузере.</p>
       <div class="desk">
         <div class="card timerbox">
           <span class="tag" style="margin-bottom:0">⏱ Таймер урока</span>
@@ -522,6 +527,13 @@ footer a:hover{text-decoration:underline}
             <button class="btn secondary small" id="starAdd">+ Добавить</button>
           </div>
           <div style="display:flex;gap:8px;margin-top:10px"><button class="btn ghost small" id="starReset">Сбросить счётчики</button></div>
+        </div>
+        <div class="card pickbox">
+          <span class="tag" style="margin-bottom:0">🎲 Кто ответит?</span>
+          <div class="pick-name" id="pickName">?</div>
+          <p class="pick-hint">Выбирает случайного участника из списка звёздочек</p>
+          <button class="btn primary small" id="pickBtn">🎲 Выбрать участника</button>
+          <label style="margin-top:14px;display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--muted);cursor:pointer"><input type="checkbox" id="pickNoRepeat" style="accent-color:var(--ok);width:16px;height:16px">Не повторять подряд</label>
         </div>
       </div>
     </div>
@@ -832,6 +844,34 @@ footer a:hover{text-decoration:underline}
   document.getElementById("starName").addEventListener("keydown", function(e){ if (e.key === "Enter") addStar(); });
   document.getElementById("starReset").addEventListener("click", function(){ starData.forEach(function(i){ i.score = 0; }); store("stars", starData); paintStars(); toast("Счётчики обнулены"); });
   paintStars();
+
+  /* Random student picker */
+  var pickName = document.getElementById("pickName");
+  var pickBtn = document.getElementById("pickBtn");
+  var pickNoRepeat = document.getElementById("pickNoRepeat");
+  var lastPicked = "";
+  var pickTimer;
+  pickBtn.addEventListener("click", function(){
+    if (!starData.length) { toast("Сначала добавьте участников"); return; }
+    var pool = starData.map(function(i){ return i.name; });
+    if (pickNoRepeat.checked && pool.length > 1) pool = pool.filter(function(n){ return n !== lastPicked; });
+    var ticks = 0;
+    pickBtn.disabled = true;
+    clearInterval(pickTimer);
+    pickName.classList.add("rolling");
+    pickTimer = setInterval(function(){
+      pickName.textContent = pool[Math.floor(Math.random() * pool.length)];
+      if (++ticks >= 14) {
+        clearInterval(pickTimer);
+        var chosen = pool[Math.floor(Math.random() * pool.length)];
+        lastPicked = chosen;
+        pickName.textContent = chosen;
+        pickName.classList.remove("rolling");
+        pickBtn.disabled = false;
+        toast("Отвечает: " + chosen);
+      }
+    }, 65);
+  });
 })();
 </script>
 </body>
