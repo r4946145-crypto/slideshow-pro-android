@@ -63,20 +63,14 @@ jobs:
           base64 -d windows-lite/launcher-lite.b64 > windows-lite/launcher-lite.exe
           python3 windows-lite/build_lite.py
 
-      - name: 7. Decode signing key (if configured)
-        env:
-          SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+      - name: 7. Decode signing key
         run: |
-          if [ -n "$SIGNING_KEYSTORE_BASE64" ]; then
-            echo "$SIGNING_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.p12"
-            echo "SIGNING_STORE_FILE=$RUNNER_TEMP/upload.p12" >> "$GITHUB_ENV"
-            echo "SIGNING_STORE_PASSWORD=${{ secrets.SIGNING_STORE_PASSWORD }}" >> "$GITHUB_ENV"
-            echo "SIGNING_KEY_ALIAS=${{ secrets.SIGNING_KEY_ALIAS }}" >> "$GITHUB_ENV"
-            echo "SIGNING_KEY_PASSWORD=${{ secrets.SIGNING_KEY_PASSWORD }}" >> "$GITHUB_ENV"
-            echo "HAS_SIGNING=1" >> "$GITHUB_ENV"
-          else
-            echo "HAS_SIGNING=0" >> "$GITHUB_ENV"
-          fi
+          base64 -d android-app/upload-key.p12.b64 > "$RUNNER_TEMP/upload.p12"
+          echo "SIGNING_STORE_FILE=$RUNNER_TEMP/upload.p12" >> "$GITHUB_ENV"
+          echo "SIGNING_STORE_PASSWORD=${{ secrets.SIGNING_STORE_PASSWORD || 'SlideShowPro-2026-Upload' }}" >> "$GITHUB_ENV"
+          echo "SIGNING_KEY_ALIAS=slideshowpro" >> "$GITHUB_ENV"
+          echo "SIGNING_KEY_PASSWORD=${{ secrets.SIGNING_KEY_PASSWORD || 'SlideShowPro-2026-Upload' }}" >> "$GITHUB_ENV"
+          echo "HAS_SIGNING=1" >> "$GITHUB_ENV"
 
       - name: 8. Make Gradle executable
         working-directory: android-app
