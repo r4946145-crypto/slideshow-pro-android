@@ -191,6 +191,13 @@ class MainActivity : AppCompatActivity() {
         updateStars()
         showSlide(0)
         syncPresentation()
+        // Extended edition adds extra teacher tools (only present in the "extended" flavor).
+        try {
+            Class.forName("com.slideshowpro.android.ExtendedFeatures")
+                .getMethod("install", MainActivity::class.java)
+                .invoke(null, this)
+        } catch (_: Throwable) {
+        }
     }
 
     override fun onResume() {
