@@ -1,0 +1,125 @@
+name: Build SlideShow Pro v1.2 (Lite Windows + Extended Android)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v1.2*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build all editions
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: 1. Checkout repository
+        uses: actions/checkout@v4
+
+      - name: 2. Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: 3. Android SDK (API 36)
+        uses: android-actions/setup-android@v4
+
+      - name: 4. Install Android 36 platform and build tools
+        run: |
+          SDKMANAGER="$(command -v sdkmanager || echo "${ANDROID_HOME}"/cmdline-tools/*/bin/sdkmanager)"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+
+      - name: 5. Prepare extended Android assets (real slides + teacher's guide)
+        run: |
+          mkdir -p android-app/app/src/extended/assets/slides_hd
+          mkdir -p android-app/app/src/extended/assets/metodichka
+          python3 - <<'PY'
+          import os, zipfile, shutil
+          deck = "android-app/app/src/main/assets/deck"
+          out = "android-app/app/src/extended/assets/slides_hd"
+          n = 0
+          for i in range(4):
+              with zipfile.ZipFile(f"{deck}/slides_{i:02d}.zip") as z:
+                  for name in z.namelist():
+                      if name.lower().endswith(".png"):
+                          with z.open(name) as src, open(os.path.join(out, os.path.basename(name)), "wb") as dst:
+                              shutil.copyfileobj(src, dst)
+                          n += 1
+          print("Uncompressed HD slides:", n)
+          assert n == 104, f"expected 104 slides, got {n}"
+          for src in ["Сценарий Города России.txt", "Памятка учителя.txt"]:
+              if os.path.exists(src):
+                  shutil.copyfile(src, "android-app/app/src/extended/assets/metodichka/" + src)
+                  print("Added guide:", src)
+          PY
+
+      - name: 6. Build Windows Lite (one .exe, under 100 MB)
+        run: |
+          base64 -d windows-lite/launcher-lite.b64 > windows-lite/launcher-lite.exe
+          python3 windows-lite/build_lite.py
+
+      - name: 7. Decode signing key (if configured)
+        env:
+          SIGNING_KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$SIGNING_KEYSTORE_BASE64" ]; then
+            echo "$SIGNING_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.p12"
+            echo "SIGNING_STORE_FILE=$RUNNER_TEMP/upload.p12" >> "$GITHUB_ENV"
+            echo "SIGNING_STORE_PASSWORD=${{ secrets.SIGNING_STORE_PASSWORD }}" >> "$GITHUB_ENV"
+            echo "SIGNING_KEY_ALIAS=${{ secrets.SIGNING_KEY_ALIAS }}" >> "$GITHUB_ENV"
+            echo "SIGNING_KEY_PASSWORD=${{ secrets.SIGNING_KEY_PASSWORD }}" >> "$GITHUB_ENV"
+            echo "HAS_SIGNING=1" >> "$GITHUB_ENV"
+          else
+            echo "HAS_SIGNING=0" >> "$GITHUB_ENV"
+          fi
+
+      - name: 8. Make Gradle executable
+        working-directory: android-app
+        run: chmod +x ./gradlew
+
+      - name: 9. Build Extended Android APK and signed AAB
+        working-directory: android-app
+        run: |
+          ./gradlew assembleExtendedRelease --no-daemon --stacktrace
+          if [ "$HAS_SIGNING" = "1" ]; then
+            ./gradlew bundleExtendedRelease bundleStandardRelease --no-daemon --stacktrace
+          fi
+
+      - name: 10. Rename outputs
+        run: |
+          mkdir -p dist
+          cp windows-lite/SlideShowPro-Lite-Windows.exe dist/
+          cp windows-lite/SlideShowPro-Lite.zip dist/
+          cp android-app/app/build/outputs/apk/extended/release/app-extended-release.apk dist/SlideShowPro-Android-Extended-v1.2.apk
+          if [ "$HAS_SIGNING" = "1" ]; then
+            cp android-app/app/build/outputs/bundle/extended/release/app-extended-release.aab dist/SlideShowPro-GooglePlay-v1.2.aab
+            cp android-app/app/build/outputs/apk/standard/release/app-standard-release.apk dist/SlideShowPro-Android-v1.2.apk
+          fi
+          ls -lh dist/
+
+      - name: 11. Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: SlideShowPro-v1.2
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: 12. Publish GitHub Release v1.2
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.2
+          name: SlideShow Pro v1.2 — лёгкий Windows + расширенный Android
+          body_path: release-notes-v1.2.md
+          files: |
+            dist/SlideShowPro-Lite-Windows.exe
+            dist/SlideShowPro-Lite.zip
+            dist/SlideShowPro-Android-Extended-v1.2.apk
+            dist/SlideShowPro-GooglePlay-v1.2.aab
+            dist/SlideShowPro-Android-v1.2.apk
+          fail_on_unmatched_files: false
