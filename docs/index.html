@@ -15,7 +15,7 @@
 <meta property="og:url" content="https://r4946145-crypto.github.io/slideshow-pro-android/">
 <link rel="canonical" href="https://r4946145-crypto.github.io/slideshow-pro-android/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SlideShow Pro","alternateName":"Показ слайдов на уроке","applicationCategory":"EducationApplication","operatingSystem":"Windows, Android","description":"Бесплатная программа для показа презентаций на уроке: на ТВ только текущий слайд, на телефоне или ноутбуке режим докладчика с заметками, таймером, музыкой и разминками. Встроена презентация «Города России» (104 слайда).","url":"https://r4946145-crypto.github.io/slideshow-pro-android/","downloadUrl":["https://github.com/r4946145-crypto/slideshow-pro-android/releases/download/v1.0/SlideShowPro-Windows.zip","https://github.com/r4946145-crypto/slideshow-pro-android/releases/download/v1.0/SlideShowPro-Android-v1.0.apk"],"offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"},"author":{"@type":"Person","name":"r4946145-crypto"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SlideShow Pro","alternateName":"Показ слайдов на уроке","applicationCategory":"EducationApplication","operatingSystem":"Windows, Android","description":"Бесплатная программа для показа презентаций на уроке: на ТВ только текущий слайд, на телефоне или ноутбуке режим докладчика с заметками, таймером, музыкой и разминками. Встроена презентация «Города России» (104 слайда).","url":"https://r4946145-crypto.github.io/slideshow-pro-android/","downloadUrl":["https://github.com/r4946145-crypto/slideshow-pro-android/releases/download/v1.0/SlideShowPro-Windows.exe","https://github.com/r4946145-crypto/slideshow-pro-android/releases/download/v1.0/SlideShowPro-Android-v1.0.apk"],"offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"},"author":{"@type":"Person","name":"r4946145-crypto"}}
 </script>
 <style>
 :root{
@@ -178,10 +178,10 @@ footer a:hover{text-decoration:underline}
             <li>Полная настольная программа: 31 настройка, дизайн-темы, лазерная указка, авто-переход слайдов</li>
             <li>13 видеоразминок и 31 фоновая музыкальная композиция внутри архива</li>
             <li>Презентация «Города России» (104 слайда) и заметки к ним</li>
-            <li>Запуск двойным кликом, без установщика и без Python</li>
+            <li>Один файл .exe: просто скачайте и запустите двойным кликом, без распаковки, установки и Python</li>
           </ul>
-          <a class="btn primary" href="https://github.com/r4946145-crypto/slideshow-pro-android/releases/download/v1.0/SlideShowPro-Windows.zip">⬇ Скачать компьютерную версию (.zip, 614 МБ)</a>
-          <div class="meta">Распакуйте архив и откройте «SlideShow Pro.vbs» в папке SlideShowPro.</div>
+          <a class="btn primary" href="https://github.com/r4946145-crypto/slideshow-pro-android/releases/download/v1.0/SlideShowPro-Windows.exe">⬇ Скачать компьютерную версию (.exe, 614 МБ)</a>
+          <div class="meta">При первом запуске сам один раз распакуется и откроет программу. <a style="color:var(--accent2)" href="https://github.com/r4946145-crypto/slideshow-pro-android/releases/download/v1.0/SlideShowPro-Windows.zip">Запасной вариант — ZIP-архив</a>.</div>
         </div>
         <div class="dlcard" id="cardAndroid">
           <span class="best-tag">✔ Подходит для вашего устройства</span>
@@ -236,7 +236,7 @@ footer a:hover{text-decoration:underline}
 </footer>
 <script>
 (function(){
-  const WIN = "https://github.com/r4946145-crypto/slideshow-pro-android/releases/download/v1.0/SlideShowPro-Windows.zip";
+  const WIN = "https://github.com/r4946145-crypto/slideshow-pro-android/releases/download/v1.0/SlideShowPro-Windows.exe";
   const AND = "https://github.com/r4946145-crypto/slideshow-pro-android/releases/download/v1.0/SlideShowPro-Android-v1.0.apk";
   const ua = navigator.userAgent || "";
   const isAndroid = /Android/i.test(ua);
@@ -249,7 +249,7 @@ footer a:hover{text-decoration:underline}
   let android = isAndroid || (isMobile && !isWindows);
   function apply(){
     btn.href = android ? AND : WIN;
-    btn.textContent = android ? "⬇ Скачать для Android (.apk, 35 МБ)" : "⬇ Скачать для Windows (.zip, 614 МБ)";
+    btn.textContent = android ? "⬇ Скачать для Android (.apk, 35 МБ)" : "⬇ Скачать для Windows (.exe, один файл)";
     cw.classList.toggle("best", !android);
     ca.classList.toggle("best", android);
     note.innerHTML = "Определили устройство: <b>" + (android ? "телефон / планшет" : "компьютер") + "</b> · " +
