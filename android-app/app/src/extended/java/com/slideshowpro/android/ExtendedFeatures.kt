@@ -75,6 +75,7 @@ object ExtendedFeatures {
             }
             add("🎲 Кто ответит?") { showRandomPicker(activity, stars) }
             add("📖 Методичка") { showManualDialog(activity) }
+            add("🖼 Все слайды") { showSlideBrowser(activity) }
             add("⏱ Авто-показ") { toggleAutoAdvance(activity, prefs) }
             add("⚙️ Ещё") { showSettings(activity, prefs) }
         }
@@ -255,6 +256,64 @@ object ExtendedFeatures {
             .create()
         dlg.show()
         dlg.window?.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+    }
+
+    /** Full-resolution slide browser: thumbnails from bundled slides_hd, tap to jump. */
+    private fun showSlideBrowser(activity: MainActivity) {
+        val names = try {
+            activity.assets.list("slides_hd")?.filter { it.endsWith(".png") }?.sorted() ?: emptyList()
+        } catch (_: Throwable) {
+            emptyList()
+        }
+        if (names.isEmpty()) {
+            Toast.makeText(activity, "Галерея слайдов не включена в сборку", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val current = try {
+            MainActivity::class.java.getDeclaredField("index").apply { isAccessible = true }.getInt(activity)
+        } catch (_: Throwable) { 0 }
+        showSlideBrowserAt(activity, names, current.coerceIn(0, names.size - 1))
+    }
+
+    private fun showSlideBrowserAt(activity: MainActivity, names: List<String>, start: Int) {
+        var at = start
+        val showMethod = try {
+            MainActivity::class.java.getDeclaredMethod("showSlide", Int::class.javaPrimitiveType)
+                .apply { isAccessible = true }
+        } catch (_: Throwable) { null }
+        val pic = android.widget.ImageView(activity).apply {
+            adjustViewBounds = true
+            scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
+            setPadding(16, 12, 16, 12)
+        }
+        val label = TextView(activity).apply {
+            textSize = 16f
+            gravity = Gravity.CENTER
+            setTextColor(Color.parseColor("#14203D"))
+        }
+        fun paint() {
+            val opts = android.graphics.BitmapFactory.Options().apply { inSampleSize = 6 }
+            val bmp = try {
+                activity.assets.open("slides_hd/" + names[at]).use { s ->
+                    android.graphics.BitmapFactory.decodeStream(s, null, opts)
+                }
+            } catch (_: Throwable) { null }
+            pic.setImageBitmap(bmp)
+            label.text = "Слайд ${at + 1} из ${names.size}"
+        }
+        paint()
+        val box = LinearLayout(activity).apply {
+            orientation = LinearLayout.VERTICAL
+            addView(label)
+            addView(pic, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        }
+        AlertDialog.Builder(activity)
+            .setTitle("🖼 Галерея слайдов")
+            .setView(box)
+            .setPositiveButton("Перейти") { _, _ -> showMethod?.invoke(activity, at) }
+            .setNeutralButton("Следующий →") { _, _ -> showSlideBrowserAt(activity, names, (at + 1) % names.size) }
+            .setNegativeButton("Закрыть", null)
+            .show()
     }
 
     private fun showSettings(activity: MainActivity, prefs: android.content.SharedPreferences) {
